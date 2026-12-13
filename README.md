@@ -1,8 +1,8 @@
-# Avcı Drone projesi: çevrim dışı laboratuvar analizi
+# VTOL tasarım projesi: Betaflight entegrasyon planı ve yazılım prototipleri
 
 ## 1. Projenin amacı
 
-Bu depo, elektrik-elektronik mühendisliği bitirme çalışmasının akademik yazılım dokümantasyonu ve bağımsız, çevrim dışı laboratuvar veri analizi için oluşturulmuştur. Türkçe hazırlanacak olan kaynak kodlar ve kullanım kılavuzu, yazılımın anlaşılabilir, tekrar üretilebilir ve test edilebilir olmasını amaçlar.
+Bu depo, dört motorlu ve servosuz VTOL tail-sitter bitirme çalışmasının yazılım tasarımını, planlanan Betaflight entegrasyonunu ve bilgisayarda çalıştırılabilen prototipleri belgeler. Türkçe hazırlanacak olan kaynak kodlar ve kullanım kılavuzu, yazılımın anlaşılabilir, tekrar üretilebilir ve test edilebilir olmasını amaçlar.
 
 ## 2. Kapsam
 
@@ -15,7 +15,15 @@ Bu depo, elektrik-elektronik mühendisliği bitirme çalışmasının akademik y
 
 Bu depo gerçek uçuş kontrolü, hedef tespiti veya takibi, önleme, angajman, operasyonel uçuş yapılandırması ya da araç kumandası içermez. Veri analizi aracı uçuş sistemine bağlanmadan çalışacak şekilde planlanmıştır.
 
-## 3. Kullanılacak teknolojiler
+## 3. Planlanan Betaflight entegrasyonu
+
+Tasarım hedefi, ekip tarafından doğrulanan uçuş kontrol kartında uygun Betaflight firmware'inin kullanılması ve uçuş sistemiyle ilgili bileşenlerin gerçek donanım üzerinde ayrı ayrı doğrulanmasıdır. Planlanan çalışma sırası: kartın model ve revizyon kimliğini belgelemek, firmware ve uygulama uyumluluğunu incelemek, mevcut yapılandırmayı yedeklemek, kart üzerinde kurulum ve bağlantıları kayıt altına almak, masaüstü güvenlik kontrollerini yürütmek ve ancak doğrulanmış testlerden sonra sonuçları akademik rapora geçirmek. Bu aşamaların hiçbiri depodaki Python kodu çalıştırılarak gerçekleşmez.
+
+Rapor anlatımı için: “Projede Mamba MK4 F722 ve dört kanallı ESC seçilmiştir. Betaflight tabanlı gömülü yazılımın, kart ve firmware uyumluluğu doğrulandıktan sonra ekip tarafından uygulanması; sensör, alıcı, güç sistemi ve dört motor arayüzünün ayrı test kayıtlarıyla değerlendirilmesi planlanmaktadır. Bilgisayar ortamındaki kuaterniyon örneği yalnız yönelim matematiğini açıklar. Gerçek karta yükleme, fiziksel motor tepkisi ve uçuş başarımı bu sürümde doğrulanmış sonuç değildir.”
+
+Kart revizyonu, firmware sürümü, bağlantı şeması ve test kayıtları elde edilmeden karta özel ayar değeri veya uçuşa hazır olma iddiası yazılmaz.
+
+## 4. Kullanılacak teknolojiler
 
 | Teknoloji | Planlanan görev |
 | --- | --- |
