@@ -4,6 +4,7 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest.mock import patch
 from main import main
 from kaynak.analiz import ozetle
 from kaynak.raporlama import yaz
@@ -35,3 +36,13 @@ class RaporTesti(unittest.TestCase):
             self.assertEqual(main([str(giris),"--cikti",str(cikti)]),0)
             self.assertEqual({p.name for p in cikti.iterdir()},{"ozet.json","ozet.csv","grafik.svg"})
             self.assertEqual(main([str(giris),"--cikti",str(cikti)]),2)
+
+    def test_grafik_hatasi_eksik_rapor_birakmaz(self):
+        with tempfile.TemporaryDirectory() as d:
+            giris = Path(d) / "veri.csv"
+            cikti = Path(d) / "rapor"
+            giris.write_text("sicaklik_c,nem_yuzde\n20,50\n", encoding="utf-8")
+            with patch("main.grafik_yaz", side_effect=OSError("Yazma hatası")):
+                self.assertEqual(main([str(giris), "--cikti", str(cikti)]), 2)
+            self.assertFalse(cikti.exists())
+            self.assertEqual({p.name for p in Path(d).iterdir()}, {"veri.csv"})

@@ -1,6 +1,8 @@
 """Çevrim dışı çevresel laboratuvar veri analizi."""
 import argparse
 from pathlib import Path
+import shutil
+import tempfile
 from kaynak.veri_okuma import oku
 from kaynak.veri_dogrulama import dogrula
 from kaynak.analiz import ozetle
@@ -18,9 +20,19 @@ def main(argv=None):
     try:
         veriler = dogrula(oku(args.csv))
         ozet = ozetle(veriler)
-        args.cikti.mkdir(parents=True, exist_ok=False)
-        yaz(ozet, args.cikti)
-        grafik_yaz(veriler, args.cikti / "grafik.svg")
+        if args.cikti.exists():
+            raise FileExistsError("Çıktı klasörü zaten var; yeni bir yol seçin.")
+        args.cikti.parent.mkdir(parents=True, exist_ok=True)
+        gecici = Path(tempfile.mkdtemp(prefix=".rapor-", dir=args.cikti.parent))
+        try:
+            yaz(ozet, gecici)
+            grafik_yaz(veriler, gecici / "grafik.svg")
+            if args.cikti.exists():
+                raise FileExistsError("Çıktı klasörü zaten var; yeni bir yol seçin.")
+            gecici.rename(args.cikti)
+        finally:
+            if gecici.exists():
+                shutil.rmtree(gecici)
     except (OSError, ValueError, OverflowError) as hata:
         log.error("%s", hata)
         return 2

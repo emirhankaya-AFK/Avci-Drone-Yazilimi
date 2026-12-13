@@ -1,4 +1,4 @@
-# Avcı Drone Yazılımı
+# Avcı Drone projesi: çevrim dışı laboratuvar analizi
 
 ## 1. Projenin amacı
 
@@ -106,7 +106,7 @@ python -m unittest discover -s testler -v
 
 ## 8. Mevcut durum
 
-İlk uygulama sürümünün kaynak kodları, örnek veri seti, 12 test metodu ve Türkçe kılavuzlar depoya eklenmiştir. Testlerin başarı durumu gerçek çalıştırma kayıtlarından doğrulanmalıdır. Bu sürüm bağımsız laboratuvar analiz aracıdır; uçuş yazılımı değildir.
+İlk uygulama sürümünün kaynak kodları, örnek veri seti, çıktı bütünlüğü testini de kapsayan 13 test metodu ve Türkçe kılavuzlar depoya eklenmiştir. Önceki sürümün GitHub Actions testleri başarılıdır; yeni değişiklikler için ilgili commit'in koşumu ayrıca incelenmelidir. Bu sürüm bağımsız laboratuvar analiz aracıdır; uçuş yazılımı değildir.
 
 ## 9. Akademik rapor bağlantısı
 
@@ -116,4 +116,4 @@ Bitirme raporunun 4. Yazılım Tasarımı bölümünde bu depoya referans verile
 
 ## 10. Lisans ve katkı
 
-Depodaki mevcut lisans dosyasını inceleyiniz. Yalnız paylaşım hakkı bulunan içerikler eklenmelidir. Kişisel veriler, erişim anahtarları ve özel proje bilgileri depoya yüklenmemelidir.
+Kod MIT lisansı altındadır ([LICENSE](LICENSE)). Yalnız paylaşım hakkı bulunan içerikler eklenmelidir. Kişisel veriler, erişim anahtarları ve özel proje bilgileri depoya yüklenmemelidir.

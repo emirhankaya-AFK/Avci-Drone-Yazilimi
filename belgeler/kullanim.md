@@ -29,7 +29,7 @@ Ortalama, medyan, en küçük ve en büyük değer, ölçüm sayısı ve popüla
 
 ## Hata durumları
 
-Eksik sütun, boş veri, sayısal olmayan değer, NaN, sonsuz değer veya yüzde 0–100 aralığı dışındaki nem ölçümü reddedilir. Var olan çıktı klasörünün üzerine yazılmaz. Hatalı çalıştırmada çıkış kodu 2'dir. Yazma kesintisi nedeniyle kısmi rapor oluşursa yeni klasörle tekrar deneyin.
+Eksik sütun, boş veri, sayısal olmayan değer, NaN, sonsuz değer veya yüzde 0–100 aralığı dışındaki nem ölçümü reddedilir. Var olan çıktı klasörünün üzerine yazılmaz. Hatalı çalıştırmada çıkış kodu 2'dir. Rapor dosyaları önce geçici klasörde tamamlanır; yazma hatasında geçici dosyalar silinir ve eksik rapor klasörü bırakılmaz.
 
 ## Sınırlamalar
 
