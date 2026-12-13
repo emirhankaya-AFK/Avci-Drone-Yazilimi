@@ -11,6 +11,7 @@ Bu depo, elektrik-elektronik mühendisliği bitirme çalışmasının akademik y
 - Grafik, tablo ve JSON raporu üretme.
 - Yazılım hatalarını kaydetme ve otomatik testlerle doğrulama.
 - Betaflight kavramları, genel arayüzü ve sürüm dokümantasyonu hakkında akademik bilgi.
+- Önceden tanımlı açısal hızla çalışan, çevrim dışı kuaterniyon yönelim örneği.
 
 Bu depo gerçek uçuş kontrolü, hedef tespiti veya takibi, önleme, angajman, operasyonel uçuş yapılandırması ya da araç kumandası içermez. Veri analizi aracı uçuş sistemine bağlanmadan çalışacak şekilde planlanmıştır.
 
@@ -42,6 +43,10 @@ Avci-Drone-Yazilimi/
 │   ├── grafik.py
 │   ├── raporlama.py
 │   └── hata_yonetimi.py
+├── simulasyon/
+│   ├── __init__.py
+│   ├── yonelim.py
+│   └── ornek.py
 ├── ornekler/
 │   └── laboratuvar.csv
 ├── testler/
@@ -49,11 +54,13 @@ Avci-Drone-Yazilimi/
 │   ├── test_veri_okuma.py
 │   ├── test_veri_dogrulama.py
 │   ├── test_analiz.py
-│   └── test_raporlama.py
+│   ├── test_raporlama.py
+│   └── test_yonelim.py
 └── belgeler/
     ├── kurulum.md
     ├── kullanim.md
     ├── betaflight_genel_bilgi.md
+    ├── yonelim_simulasyonu.md
     └── test_sonuclari.md
 ```
 
@@ -70,6 +77,7 @@ Avci-Drone-Yazilimi/
 | hata_yonetimi.py | Uygulama hatalarının kaydedilmesi |
 | testler/ | Yazılım doğruluğunun test edilmesi |
 | belgeler/ | Türkçe akademik dokümantasyon |
+| simulasyon/ | Sentetik açısal hızla yönelim hesabı; uçuş kontrolü içermez |
 
 ## 6. Kurulum ve kullanım
 
@@ -85,6 +93,7 @@ Python 3.10 veya üzeri ile harici bağımlılık olmadan çalıştırılabilir:
 ```bash
 python main.py ornekler/laboratuvar.csv --cikti cikti
 python -m unittest discover -s testler -v
+python -m simulasyon.ornek --cikti yonelim.csv
 ```
 
 Çıktılar: `ozet.json`, `ozet.csv`, `grafik.svg`. Çıktı klasörü önceden mevcut olmamalıdır.
@@ -92,6 +101,7 @@ python -m unittest discover -s testler -v
 - [Kurulum](belgeler/kurulum.md)
 - [Kullanım](belgeler/kullanim.md)
 - [Betaflight genel bilgi](belgeler/betaflight_genel_bilgi.md)
+- [Sentetik yönelim simülasyonu](belgeler/yonelim_simulasyonu.md)
 - [Test planı](belgeler/test_sonuclari.md)
 
 ## 7. Geliştirme sırası
@@ -106,7 +116,7 @@ python -m unittest discover -s testler -v
 
 ## 8. Mevcut durum
 
-İlk uygulama sürümünün kaynak kodları, örnek veri seti, çıktı bütünlüğü testini de kapsayan 13 test metodu ve Türkçe kılavuzlar depoya eklenmiştir. Önceki sürümün GitHub Actions testleri başarılıdır; yeni değişiklikler için ilgili commit'in koşumu ayrıca incelenmelidir. Bu sürüm bağımsız laboratuvar analiz aracıdır; uçuş yazılımı değildir.
+Çevrim dışı veri analizine ek olarak sentetik kuaterniyon yönelim hesabı bulunur. Gerçek kart için firmware, motor komutu veya operatör bağlantısı bulunmaz. Testlerin durumu ilgili commit'in GitHub Actions koşumundan kontrol edilmelidir.
 
 ## 9. Akademik rapor bağlantısı
 

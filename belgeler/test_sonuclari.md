@@ -12,7 +12,8 @@ python -m unittest discover -s testler -v
 | Veri doğrulama | 4 |
 | İstatistik | 2 |
 | Raporlama ve uçtan uca | 4 |
-| Toplam | 13 |
+| Sentetik yönelim hesabı | 3 |
+| Toplam | 16 |
 
 Alt testler ayrıca birden fazla geçersiz girdi senaryosunu denetler.
 
@@ -27,8 +28,8 @@ Doğrulanan kaynak commit: `45b12c69d698f8d009e74e45eb519075866f5d57`.
 
 [GitHub Actions çalışma kaydı #1](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions/runs/49154219851)
 
-`main` dalındaki sonraki `4c163c8a` commit'i için [GitHub Actions çalışma kaydı #2](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions/runs/49154270844) de Python 3.10 ve 3.12 üzerinde başarılıdır. Geçici klasör temizliği için bir ek test yazılmıştır; yeni commit'in CI sonucu ayrıca kontrol edilmelidir.
+`main` dalındaki `b57dfd78` commit'i için [GitHub Actions çalışma kaydı #3](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions/runs/49154771246) Python 3.10 ve 3.12 üzerinde başarılıdır. Bu kayıt 13 testi kapsar. Yukarıdaki 16 testlik tablo, ayrıca eklenen sentetik yönelim modülünün güncel test paketini gösterir; bu sürümün GitHub Actions sonucu ilgili commit'ten kontrol edilmelidir.
 
-Bu doğrulama yalnızca çevrim dışı laboratuvar analiz programına aittir; donanım veya uçuş testi değildir.
+Bu doğrulamalar yalnızca bilgisayar programlarına aittir; donanım veya uçuş testi değildir.
 
 [GitHub Actions](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions)

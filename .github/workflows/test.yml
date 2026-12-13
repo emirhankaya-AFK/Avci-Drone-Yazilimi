@@ -18,3 +18,4 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m unittest discover -s testler -v
       - run: python main.py ornekler/laboratuvar.csv --cikti ci-cikti
+      - run: python -m simulasyon.ornek --cikti ci-yonelim.csv
