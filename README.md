@@ -1,2 +1,107 @@
-# Avci-Drone-Yazilimi
-Akademik İHA araştırması, simülasyon ve veri analizi yazılımı.
+# Avcı Drone Yazılımı
+
+## 1. Projenin amacı
+
+Bu depo, elektrik-elektronik mühendisliği bitirme çalışmasının akademik yazılım dokümantasyonu ve bağımsız, çevrim dışı laboratuvar veri analizi için oluşturulmuştur. Türkçe hazırlanacak olan kaynak kodlar ve kullanım kılavuzu, yazılımın anlaşılabilir, tekrar üretilebilir ve test edilebilir olmasını amaçlar.
+
+## 2. Kapsam
+
+- CSV biçimindeki örnek laboratuvar ölçümlerini okuma ve doğrulama.
+- Sıcaklık ve nem gibi bağımsız çevresel ölçümleri istatistiksel olarak değerlendirme.
+- Grafik, tablo ve JSON raporu üretme.
+- Yazılım hatalarını kaydetme ve otomatik testlerle doğrulama.
+- Betaflight kavramları, genel arayüzü ve sürüm dokümantasyonu hakkında akademik bilgi.
+
+Bu depo gerçek uçuş kontrolü, hedef tespiti veya takibi, önleme, angajman, operasyonel uçuş yapılandırması ya da araç kumandası içermez. Veri analizi aracı uçuş sistemine bağlanmadan çalışacak şekilde planlanmıştır.
+
+## 3. Kullanılacak teknolojiler
+
+| Teknoloji | Planlanan görev |
+| --- | --- |
+| Python | Veri okuma, doğrulama ve analiz |
+| CSV / JSON | Girdi ve çıktı dosyaları |
+| Matplotlib | Bağımsız laboratuvar ölçümlerinin grafikleri |
+| unittest | Birim ve işlev testleri |
+| Git / GitHub | Sürüm takibi ve dokümantasyon |
+| GitHub Actions | Gelecekte otomatik testler |
+
+## 4. Dosya ve klasör yapısı
+
+```text
+Avci-Drone-Yazilimi/
+├── README.md
+├── LICENSE
+├── .gitignore
+├── main.py
+├── requirements.txt
+├── kaynak/
+│   ├── __init__.py
+│   ├── veri_okuma.py
+│   ├── veri_dogrulama.py
+│   ├── analiz.py
+│   ├── grafik.py
+│   ├── raporlama.py
+│   └── hata_yonetimi.py
+├── ornekler/
+│   └── laboratuvar.csv
+├── testler/
+│   ├── __init__.py
+│   ├── test_veri_okuma.py
+│   ├── test_veri_dogrulama.py
+│   ├── test_analiz.py
+│   └── test_raporlama.py
+└── belgeler/
+    ├── kurulum.md
+    ├── kullanim.md
+    ├── betaflight_genel_bilgi.md
+    └── test_sonuclari.md
+```
+
+## 5. Modüllerin görevleri
+
+| Dosya | Planlanan görev |
+| --- | --- |
+| main.py | Çevrim dışı analiz uygulamasının giriş noktası |
+| veri_okuma.py | Örnek CSV dosyalarının okunması |
+| veri_dogrulama.py | Eksik, hatalı ve geçersiz değerlerin belirlenmesi |
+| analiz.py | Ortalama, medyan, minimum, maksimum ve standart sapma |
+| grafik.py | Ölçümlerin grafiklerle sunulması |
+| raporlama.py | Analiz sonuçlarının dosyalara aktarılması |
+| hata_yonetimi.py | Uygulama hatalarının kaydedilmesi |
+| testler/ | Yazılım doğruluğunun test edilmesi |
+| belgeler/ | Türkçe akademik dokümantasyon |
+
+## 6. Kurulum ve kullanım
+
+Geliştirme ortamı için Python 3 ve Git planlanmaktadır. Depo aşağıdaki komutla indirilebilir:
+
+```bash
+git clone https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi.git
+cd Avci-Drone-Yazilimi
+```
+
+Uygulamanın çalıştırma komutları ve bağımlılıkları, ilgili kaynak kodlar tamamlanıp test edildikten sonra belgelenecektir. Şu an boş dosyalar çalışır uygulama anlamına gelmez.
+
+## 7. Geliştirme sırası
+
+1. Dosya yapısının oluşturulması.
+2. Çevrim dışı veri okuma ve doğrulama.
+3. İstatistiksel analiz.
+4. Grafik ve raporlama.
+5. Hata yönetimi.
+6. Birim testleri ve otomatik test altyapısı.
+7. Türkçe kurulum ve kullanım kılavuzunun tamamlanması.
+
+## 8. Mevcut durum
+
+İlk aşama: depo yapısının oluşturulması. Kaynak kodlar, test dosyaları, bağımlılık listesi ve ek belgeler bilinçli olarak boş bırakılmaktadır. Örnek laboratuvar CSV dosyası önceki erişim doğrulamasından kalmıştır. Bu aşamada tamamlanmış uygulama veya doğrulanmış test sonucu iddia edilmemektedir.
+
+## 9. Akademik rapor bağlantısı
+
+Bitirme raporunun 4. Yazılım Tasarımı bölümünde bu depoya referans verilebilir. Depodaki gerçekleştirilmiş işlevler ile planlanan işlevler ayrı tutulmalıdır.
+
+**Depo:** https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi
+
+## 10. Lisans ve katkı
+
+Depodaki mevcut lisans dosyasını inceleyiniz. Yalnız paylaşım hakkı bulunan içerikler eklenmelidir. Kişisel veriler, erişim anahtarları ve özel proje bilgileri depoya yüklenmemelidir.
