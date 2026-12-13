@@ -14,6 +14,17 @@ python -m unittest discover -s testler -v
 | Raporlama ve uçtan uca | 3 |
 | Toplam | 12 |
 
-Alt testler ayrıca birden fazla geçersiz girdi senaryosunu denetler. Bu sayfa test planıdır; başarılı çalışma kaydı değildir. Gerçek sonuçlar GitHub Actions kayıtları veya yerel test çıktısıyla doğrulanmalıdır.
+Alt testler ayrıca birden fazla geçersiz girdi senaryosunu denetler. ## Doğrulanmış çalışma — 13 Aralık 2026
+
+| Ortam | Birim test adımı | Örnek uygulama adımı |
+| --- | --- | --- |
+| Python 3.10 | Başarılı | Başarılı |
+| Python 3.12 | Başarılı | Başarılı |
+
+Doğrulanan kaynak commit: `45b12c69d698f8d009e74e45eb519075866f5d57`.
+
+[GitHub Actions çalışma kaydı #1](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions/runs/49154219851)
+
+Bu doğrulama yalnızca çevrim dışı laboratuvar analiz programına aittir; donanım veya uçuş testi değildir.
 
 [GitHub Actions](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions)
