@@ -34,7 +34,7 @@ Kart revizyonu, firmware sürümü, bağlantı şeması ve test kayıtları elde
 | Git / GitHub | Sürüm takibi ve dokümantasyon |
 | GitHub Actions | Otomatik test altyapısı |
 
-## 4. Dosya ve klasör yapısı
+## 5. Dosya ve klasör yapısı
 
 ```text
 Avci-Drone-Yazilimi/
@@ -72,7 +72,7 @@ Avci-Drone-Yazilimi/
     └── test_sonuclari.md
 ```
 
-## 5. Modüllerin görevleri
+## 6. Modüllerin görevleri
 
 | Dosya | Planlanan görev |
 | --- | --- |
@@ -87,7 +87,7 @@ Avci-Drone-Yazilimi/
 | belgeler/ | Türkçe akademik dokümantasyon |
 | simulasyon/ | Sentetik açısal hızla yönelim hesabı; uçuş kontrolü içermez |
 
-## 6. Kurulum ve kullanım
+## 7. Kurulum ve kullanım
 
 Geliştirme ortamı için Python 3 ve Git planlanmaktadır. Depo aşağıdaki komutla indirilebilir:
 
@@ -112,7 +112,7 @@ python -m simulasyon.ornek --cikti yonelim.csv
 - [Sentetik yönelim simülasyonu](belgeler/yonelim_simulasyonu.md)
 - [Test planı](belgeler/test_sonuclari.md)
 
-## 7. Geliştirme sırası
+## 8. Geliştirme sırası
 
 1. Dosya yapısının oluşturulması.
 2. Çevrim dışı veri okuma ve doğrulama.
@@ -122,16 +122,16 @@ python -m simulasyon.ornek --cikti yonelim.csv
 6. Birim testleri ve otomatik test altyapısı.
 7. Türkçe kurulum ve kullanım kılavuzunun tamamlanması.
 
-## 8. Mevcut durum
+## 9. Mevcut durum
 
 Çevrim dışı veri analizine ek olarak sentetik kuaterniyon yönelim hesabı bulunur. Gerçek kart için firmware, motor komutu veya operatör bağlantısı bulunmaz. Testlerin durumu ilgili commit'in GitHub Actions koşumundan kontrol edilmelidir.
 
-## 9. Akademik rapor bağlantısı
+## 10. Akademik rapor bağlantısı
 
 Bitirme raporunun 4. Yazılım Tasarımı bölümünde bu depoya referans verilebilir. Depodaki gerçekleştirilmiş işlevler ile planlanan işlevler ayrı tutulmalıdır.
 
 **Depo:** https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi
 
-## 10. Lisans ve katkı
+## 11. Lisans ve katkı
 
 Kod MIT lisansı altındadır ([LICENSE](LICENSE)). Yalnız paylaşım hakkı bulunan içerikler eklenmelidir. Kişisel veriler, erişim anahtarları ve özel proje bilgileri depoya yüklenmemelidir.
