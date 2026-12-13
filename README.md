@@ -20,10 +20,10 @@ Bu depo gerçek uçuş kontrolü, hedef tespiti veya takibi, önleme, angajman, 
 | --- | --- |
 | Python | Veri okuma, doğrulama ve analiz |
 | CSV / JSON | Girdi ve çıktı dosyaları |
-| Matplotlib | Bağımsız laboratuvar ölçümlerinin grafikleri |
+| Python standart kütüphanesi | SVG ölçüm grafikleri; harici bağımlılık yok |
 | unittest | Birim ve işlev testleri |
 | Git / GitHub | Sürüm takibi ve dokümantasyon |
-| GitHub Actions | Gelecekte otomatik testler |
+| GitHub Actions | Otomatik test altyapısı |
 
 ## 4. Dosya ve klasör yapısı
 
@@ -80,7 +80,19 @@ git clone https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi.git
 cd Avci-Drone-Yazilimi
 ```
 
-Uygulamanın çalıştırma komutları ve bağımlılıkları, ilgili kaynak kodlar tamamlanıp test edildikten sonra belgelenecektir. Şu an boş dosyalar çalışır uygulama anlamına gelmez.
+Python 3.10 veya üzeri ile harici bağımlılık olmadan çalıştırılabilir:
+
+```bash
+python main.py ornekler/laboratuvar.csv --cikti cikti
+python -m unittest discover -s testler -v
+```
+
+Çıktılar: `ozet.json`, `ozet.csv`, `grafik.svg`. Çıktı klasörü önceden mevcut olmamalıdır.
+
+- [Kurulum](belgeler/kurulum.md)
+- [Kullanım](belgeler/kullanim.md)
+- [Betaflight genel bilgi](belgeler/betaflight_genel_bilgi.md)
+- [Test planı](belgeler/test_sonuclari.md)
 
 ## 7. Geliştirme sırası
 
@@ -94,7 +106,7 @@ Uygulamanın çalıştırma komutları ve bağımlılıkları, ilgili kaynak kod
 
 ## 8. Mevcut durum
 
-İlk aşama: depo yapısının oluşturulması. Kaynak kodlar, test dosyaları, bağımlılık listesi ve ek belgeler bilinçli olarak boş bırakılmaktadır. Örnek laboratuvar CSV dosyası önceki erişim doğrulamasından kalmıştır. Bu aşamada tamamlanmış uygulama veya doğrulanmış test sonucu iddia edilmemektedir.
+İlk uygulama sürümünün kaynak kodları, örnek veri seti, 12 test metodu ve Türkçe kılavuzlar depoya eklenmiştir. Testlerin başarı durumu gerçek çalıştırma kayıtlarından doğrulanmalıdır. Bu sürüm bağımsız laboratuvar analiz aracıdır; uçuş yazılımı değildir.
 
 ## 9. Akademik rapor bağlantısı
 
