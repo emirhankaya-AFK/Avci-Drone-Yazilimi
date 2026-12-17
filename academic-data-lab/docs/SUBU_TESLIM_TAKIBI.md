@@ -44,7 +44,9 @@ Bu yayınlar Python kütüphanelerinin genel işlevleri için literatür niteli�
 
 ## Yazılım bölümüyle sınırlı görev kapsamı
 
-Bu çalışma kapsamında danışman onayı, gönderim, sergi ve komisyon işlemleri yürütülmez. Ekip tarafından ayrıca tamamlanır. Resmî EEM yazım kılavuzu üzerinde 12 punto, 1,5 satır aralığı, üç kademeli başlık, şekil/tablo atıfları ve köşeli parantezli kaynak düzeni kontrol edilmiştir. Belgenin diğer bölümleri ve bütün belgeye ait sayfa geometrisi bu düzenleme kapsamı dışındadır.
+Bu çalışma kapsamında danışman onayı, gönderim, sergi ve komisyon işlemleri yürütülmez. Ekip tarafından ayrıca tamamlanır. Resmî EEM yazım kılavuzu üzerinde 12 punto, 1,5 satır aralığı, üç kademeli başlık, şekil/tablo atıfları ve köşeli parantezli kaynak düzeni kontrol edilmiştir. 18 Aralık 2026 tarihinde raporun A4 sayfa geometrisi, kenar boşlukları, ön sayfalar, sayfa numaraları ve şekil/tablo dizinleri düzenlenmiş; 100 sayfalık çıktı kontrol edilmiş ve Drive üzerindeki aynı belgeye kaydedilmiştir. Şekil 4.46 özgün en-boy oranına getirilmiş, 2. bölümdeki tekrarlı şekil numaraları sıralı hale getirilmiştir. Teknik metin değiştirilmemiştir. Raster görsellerdeki yazıların nominal punto boyutu ve resmî benzerlik raporu doğrulanamamıştır.
 
 
 **CI kanıtı:** [GitHub Actions #1](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions/runs/50150530650) — 26/26 bağımsız eğitim testi ve örnek çıktı üretimi başarılı (17 Aralık 2026, push koşumu).
+
+**Güncel doğrulama (18 Aralık 2026):** Yerelde 26 bağımsız akademik test yeniden başarılı. Önceki [otomatik CI koşumu](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions/runs/50150960814) da başarılı. Bu testler fiziksel cihaz doğrulaması değildir.
