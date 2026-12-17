@@ -22,7 +22,7 @@ Bu klasörde bağımsız eğitim verilerinin dokümantasyonu, raporlama örnekle
 
 - Kurulum rehberi: hazır.
 - Eğitim amaçlı Python modülü: yerel olarak çalıştırıldı.
-- Otomatik testler: 18/18 yerel doğrulama.
+- Otomatik testler: 26/26 yerel doğrulama.
 - Gerçek fiziksel sistem ve donanım doğrulaması: gerçekleştirilmedi.
 
 ## Başlangıç: Betaflight ve yazılımın mevcut durumu
@@ -31,7 +31,7 @@ Betaflight, gömülü aygıt yazılımı ekosistemidir; App/Configurator bunun k
 
 **Yapılandırma kaydının durumu:** Projede doğrulanmış gerçek firmware sürümü, donanım uyumluluk kanıtı, gerçek yapılandırma kayıtları ve yetkili akademik doğrulama kayıtları bulunmamaktadır. Her kaydın kaynağı, tarihi, sürümü ve kanıt niteliği ayrı belirtilmelidir. Uçuş ayarı, sayısal parametre ya da hedef önleme işlevine ilişkin uygulama talimatı bu çalışma kapsamında verilmemektedir.
 
-**Bilgisayar üzerinde gerçekleşen kısım:** Academic Data Lab, gerçek hava aracından tamamen bağımsız, çevrimdışı eğitim yazılımıdır. Yerleşik sentetik sınıf sıcaklığı verisini işler; temel istatistikleri, JSON ve Markdown raporlarını, SVG grafiğini üretir. İlk yerel doğrulamada 18/18 test başarılıdır. Bu kanıt, yalnızca söz konusu eğitim modülüne aittir.
+**Bilgisayar üzerinde gerçekleşen kısım:** Academic Data Lab, gerçek hava aracından tamamen bağımsız, çevrimdışı eğitim yazılımıdır. Yerleşik sentetik sınıf sıcaklığı verisini işler; temel istatistikleri, JSON ve Markdown raporlarını, SVG grafiğini üretir. Genişletilmiş yerel doğrulamada 26/26 test başarılıdır. Bu kanıt, yalnızca söz konusu eğitim modülüne aittir.
 
 
 ## Akademik yardımcı yazılımın uygulama akışı
@@ -47,7 +47,7 @@ Betaflight, gömülü aygıt yazılımı ekosistemidir; App/Configurator bunun k
 
 ## Eksikler ve doğrulama durumu
 
-- Akademik örnek: Python 3.12.16 üzerinde 18/18 yerel test başarılı; gerçek ölçüm değildir.
+- Akademik örnek: Python 3.12.16 üzerinde 26/26 yerel test başarılı; gerçek ölçüm değildir.
 - GitHub Actions: doğrulanmış çalışma kaydı yok.
 - Gerçek laboratuvar verisi: bu örnekte yoktur; sentetik veri kullanılmaktadır.
 - Betaflight ve donanım: gerçek sürüm, uygunluk, yapılandırma ve deney kayıtları akademik olarak doğrulanmamıştır.
