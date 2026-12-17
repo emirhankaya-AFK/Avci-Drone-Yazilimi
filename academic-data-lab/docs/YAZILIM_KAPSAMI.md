@@ -52,3 +52,6 @@ Betaflight, gömülü aygıt yazılımı ekosistemidir; App/Configurator bunun k
 - Gerçek laboratuvar verisi: bu örnekte yoktur; sentetik veri kullanılmaktadır.
 - Betaflight ve donanım: gerçek sürüm, uygunluk, yapılandırma ve deney kayıtları akademik olarak doğrulanmamıştır.
 - Fiziksel sistemin çalışması ve güvenliği: bu çalışma tarafından doğrulanmamıştır.
+
+
+**CI kanıtı:** [GitHub Actions #1](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions/runs/50150530650) — 26/26 bağımsız eğitim testi ve örnek çıktı üretimi başarılı (17 Aralık 2026, push koşumu).
