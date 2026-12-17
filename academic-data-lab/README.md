@@ -72,3 +72,6 @@ Resmi kaynaklar: [Python öğreticisi](https://docs.python.org/3/tutorial/), [cs
 ## Betaflight ve akademik uygulama durumu
 
 Betaflight arayüzü raporda yalnızca kavramsal olarak ele alınmaktadır. Gerçek proje yapılandırması, fiziksel sistemin çalışması ve donanım uyumluluğu doğrulanmamıştır. Bağımsız Academic Data Lab için güncel yerel test sonucu 26/26'dir; bu sonuç bir hava aracının doğrulanması anlamına gelmez. [Ayrıntılı rehber ve eksikler](docs/REHBER.md), [yazılım kapsamı](docs/YAZILIM_KAPSAMI.md).
+
+
+**CI kanıtı:** [GitHub Actions #1](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions/runs/50150530650) — 26/26 bağımsız eğitim testi ve örnek çıktı üretimi başarılı (17 Aralık 2026, push koşumu).
