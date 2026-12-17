@@ -5,6 +5,7 @@
 - [Sıfırdan kurulum, indirme ve çalıştırma rehberi](docs/REHBER.md)
 - [Yazılım kapsamı ve kodların konumu](docs/YAZILIM_KAPSAMI.md)
 - [Yerel test sonuçları](TEST_RESULTS.md)
+- [SUBÜ 2026–2027 teslim takvimi ve kontrol listesi](docs/SUBU_TESLIM_TAKIBI.md)
 
 Bağımsız ve çevrimdışı eğitim örneği. Bir sınıfın **sentetik ortam sıcaklığı** listesini temel betimsel istatistikler, insan tarafından okunabilir rapor ve grafik hâline getirir. Gerçek deney verisi değildir; donanım bağlantısı, telemetri, uçuş kontrolü, hedef takibi veya müdahale işlevleri içermez.
 
