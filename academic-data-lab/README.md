@@ -66,3 +66,7 @@ Ortalama, sayıların toplamının sayı adedine bölünmesidir. Medyan sıralı
 Python sürümünü, çalıştırma tarihini, kullanılan commit kimliğini ve test özetini not edin. Çıktıları gerçek ölçüm gibi sunmayın. Bu örnekte bağımlılık gerektirmeyen Python standart kütüphanesi tercih edildi; NumPy, Pandas veya Matplotlib kurulması bu çalışma için gerekli değildir.
 
 Resmi kaynaklar: [Python öğreticisi](https://docs.python.org/3/tutorial/), [csv modülü](https://docs.python.org/3/library/csv.html), [statistics modülü](https://docs.python.org/3/library/statistics.html), [unittest](https://docs.python.org/3/library/unittest.html).
+
+## Betaflight ve akademik uygulama durumu
+
+Betaflight arayüzü raporda yalnızca kavramsal olarak ele alınmaktadır. Gerçek proje yapılandırması, fiziksel sistemin çalışması ve donanım uyumluluğu doğrulanmamıştır. Bağımsız Academic Data Lab için ilk yerel test sonucu 18/18'dir; bu sonuç bir hava aracının doğrulanması anlamına gelmez. [Ayrıntılı rehber ve eksikler](docs/REHBER.md), [yazılım kapsamı](docs/YAZILIM_KAPSAMI.md).
