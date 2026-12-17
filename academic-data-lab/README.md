@@ -37,7 +37,8 @@ Linux'ta `python` komutu bulunmuyorsa `python3`, Windows'ta gerekirse `py` kulla
 | --- | --- |
 | lab.py | CSV okuma, doğrulama, istatistik, Markdown ve SVG üretme |
 | data/synthetic_room_temperature.csv | Altı yapay örnek, °C |
-| tests/test_lab.py | Doğrulama ve uçtan uca otomatik testler |
+| tests/test_lab.py | Veri doğrulama ve temel istatistik testleri |
+| tests/test_cli.py | Komut satırı, hata yolları ve tekrarlanabilirlik testleri |
 | .gitignore | Geçici çıktıları ve Python önbelleğini sürüm kontrolü dışında tutar |
 
 ## 4. Girdi ve çıktı
@@ -70,4 +71,4 @@ Resmi kaynaklar: [Python öğreticisi](https://docs.python.org/3/tutorial/), [cs
 
 ## Betaflight ve akademik uygulama durumu
 
-Betaflight arayüzü raporda yalnızca kavramsal olarak ele alınmaktadır. Gerçek proje yapılandırması, fiziksel sistemin çalışması ve donanım uyumluluğu doğrulanmamıştır. Bağımsız Academic Data Lab için ilk yerel test sonucu 18/18'dir; bu sonuç bir hava aracının doğrulanması anlamına gelmez. [Ayrıntılı rehber ve eksikler](docs/REHBER.md), [yazılım kapsamı](docs/YAZILIM_KAPSAMI.md).
+Betaflight arayüzü raporda yalnızca kavramsal olarak ele alınmaktadır. Gerçek proje yapılandırması, fiziksel sistemin çalışması ve donanım uyumluluğu doğrulanmamıştır. Bağımsız Academic Data Lab için güncel yerel test sonucu 26/26'dir; bu sonuç bir hava aracının doğrulanması anlamına gelmez. [Ayrıntılı rehber ve eksikler](docs/REHBER.md), [yazılım kapsamı](docs/YAZILIM_KAPSAMI.md).
