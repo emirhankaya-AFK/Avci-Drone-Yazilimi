@@ -1,5 +1,7 @@
 # Sıfırdan kurulum ve kullanım rehberi
 
+**Türkçe** · [🇬🇧 English](GUIDE.en.md) · [Türkçe README](../README.md)
+
 ## Başlangıç: Betaflight ve yazılımın mevcut durumu
 
 Betaflight, gömülü aygıt yazılımı ekosistemidir; App/Configurator bunun kullanıcı arayüzü olarak incelenmektedir. Tasarım raporundaki Setup, Configuration, Receiver, Modes, Sensors, Blackbox ve CLI adları yalnızca arayüz kavramlarını tanıtır. Görseller temsili olup gerçek proje yapılandırması değildir.
@@ -21,7 +23,8 @@ GitHub'da `academic-data-lab` klasöründeki aşağıdaki dosyaları açıp **Ra
 | --- | --- |
 | [lab.py](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/blob/academic-data-lab-20261217/academic-data-lab/lab.py) | academic-data-lab/lab.py |
 | [Örnek CSV](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/blob/academic-data-lab-20261217/academic-data-lab/data/synthetic_room_temperature.csv) | academic-data-lab/data/synthetic_room_temperature.csv |
-| [Test dosyası](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/blob/academic-data-lab-20261217/academic-data-lab/tests/test_lab.py) | academic-data-lab/tests/test_lab.py |
+| [Temel testler](../tests/test_lab.py) | academic-data-lab/tests/test_lab.py |
+| [Komut satırı testleri](../tests/test_cli.py) | academic-data-lab/tests/test_cli.py |
 | [README](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/blob/academic-data-lab-20261217/academic-data-lab/README.md) | academic-data-lab/README.md |
 
 ```text
@@ -30,9 +33,13 @@ academic-data-lab/
 ├── data/
 │   └── synthetic_room_temperature.csv
 ├── tests/
-│   └── test_lab.py
+│   ├── test_lab.py
+│   └── test_cli.py
+├── README.md
+├── README.en.md
 └── docs/
     ├── REHBER.md
+    ├── GUIDE.en.md
     └── YAZILIM_KAPSAMI.md
 ```
 
@@ -139,7 +146,7 @@ Windows: `py -m unittest discover -s tests -v`
 
 Linux/macOS: `python3 -m unittest discover -s tests -v`
 
-Mevcut test kümesinde 18 test vardır. Tamamı başarılıysa terminalde `OK` görünür. Test başarısı yalnızca bu bağımsız örneği doğrular; bir fiziksel sistemin performansını kanıtlamaz. İlk yerel doğrulama sonucu [TEST_RESULTS.md](../TEST_RESULTS.md) dosyasında kayıtlıdır.
+Mevcut test kümesinde 26 test vardır (iki test dosyası birlikte). Tamamı başarılıysa terminalde `OK` görünür. Test başarısı yalnızca bu bağımsız örneği doğrular; bir fiziksel sistemin performansını kanıtlamaz. İlk yerel doğrulama sonucu [TEST_RESULTS.md](../TEST_RESULTS.md) dosyasında kayıtlıdır.
 
 ## 7. Sık karşılaşılan sorunlar
 
@@ -148,7 +155,7 @@ Mevcut test kümesinde 18 test vardır. Tamamı başarılıysa terminalde `OK` g
 | Python komutu bulunamadı | Kurulumu tamamlayın, yeni terminal açın; Windows'ta py, Linux'ta python3 deneyin. |
 | lab.py bulunamadı | Terminalin academic-data-lab klasöründe olduğunu kontrol edin. |
 | CSV bulunamadı | Örnek dosyanın data/synthetic_room_temperature.csv yolunda olduğunu denetleyin. |
-| Testler bulunamadı | tests/test_lab.py dosyasını ve komutun çalıştığı klasörü kontrol edin. |
+| Testler bulunamadı | tests/test_lab.py ve tests/test_cli.py dosyalarını ve komutun çalıştığı klasörü kontrol edin. |
 | Çıktı yazılamadı | Yazma izniniz olan bir klasörü --output ile belirtin. |
 
 ## 8. Betaflight ile ilgili kavramsal bilgiler
@@ -180,7 +187,7 @@ Genel kavramsal kaynak: [Betaflight resmi proje sitesi](https://betaflight.com/)
 ## Eksikler ve doğrulama durumu
 
 - Akademik örnek: Python 3.12.16 üzerinde 26/26 yerel test başarılı; gerçek ölçüm değildir.
-- GitHub Actions: doğrulanmış çalışma kaydı yok.
+- GitHub Actions: [50162210548 numaralı otomatik koşum](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions/runs/50162210548) başarılı; yalnızca bağımsız eğitim örneğinin doğrulamasıdır.
 - Gerçek laboratuvar verisi: bu örnekte yoktur; sentetik veri kullanılmaktadır.
 - Betaflight ve donanım: gerçek sürüm, uygunluk, yapılandırma ve deney kayıtları akademik olarak doğrulanmamıştır.
 - Fiziksel sistemin çalışması ve güvenliği: bu çalışma tarafından doğrulanmamıştır.
