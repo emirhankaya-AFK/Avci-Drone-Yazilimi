@@ -37,7 +37,11 @@ Bu yayınlar Python kütüphanelerinin genel işlevleri için literatür niteli�
 
 ## Mevcut kanıtlar ve eksikler
 
-- Bağımsız sentetik veri eğitim örneği: önceki yerel testler 18/18 başarılı; CI ve gerçek laboratuvar ölçümü doğrulanmadı.
+- Bağımsız sentetik veri eğitim örneği: güncel yerel testler 26/26 başarılı; CI ve gerçek laboratuvar ölçümü doğrulanmadı.
 - Fiziksel sistem doğrulaması ve gerçek yapılandırma kayıtları mevcut değildir.
 - Gerçek benzerlik oranı, danışman ve komisyon onayı, teslim, poster ve ZIP yüklemesi henüz doğrulanmadı.
 - Bu liste izleme amaçlıdır; hiçbir teslim/onay işleminin tamamlandığını ileri sürmez.
+
+## Yazılım bölümüyle sınırlı görev kapsamı
+
+Bu çalışma kapsamında danışman onayı, gönderim, sergi ve komisyon işlemleri yürütülmez. Ekip tarafından ayrıca tamamlanır. Resmî EEM yazım kılavuzu üzerinde 12 punto, 1,5 satır aralığı, üç kademeli başlık, şekil/tablo atıfları ve köşeli parantezli kaynak düzeni kontrol edilmiştir. Belgenin diğer bölümleri ve bütün belgeye ait sayfa geometrisi bu düzenleme kapsamı dışındadır.
