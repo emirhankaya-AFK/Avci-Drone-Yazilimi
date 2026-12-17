@@ -187,3 +187,6 @@ Genel kavramsal kaynak: [Betaflight resmi proje sitesi](https://betaflight.com/)
 
 
 Güncel test paketinde `tests/test_lab.py` ile birlikte `tests/test_cli.py` dosyası da aynı `tests/` klasörüne indirilmelidir. 26 testin yerel kayıtları [TEST_RESULTS.md](../TEST_RESULTS.md) dosyasında bulunur.
+
+
+**CI kanıtı:** [GitHub Actions #1](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions/runs/50150530650) — 26/26 bağımsız eğitim testi ve örnek çıktı üretimi başarılı (17 Aralık 2026, push koşumu).
