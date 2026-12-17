@@ -37,7 +37,7 @@ Bu yayınlar Python kütüphanelerinin genel işlevleri için literatür niteli�
 
 ## Mevcut kanıtlar ve eksikler
 
-- Bağımsız sentetik veri eğitim örneği: güncel yerel testler 26/26 başarılı; CI ve gerçek laboratuvar ölçümü doğrulanmadı.
+- Bağımsız sentetik veri eğitim örneği: güncel yerel testler 26/26 başarılı; CI doğrulandı; gerçek laboratuvar ölçümü doğrulanmadı.
 - Fiziksel sistem doğrulaması ve gerçek yapılandırma kayıtları mevcut değildir.
 - Gerçek benzerlik oranı, danışman ve komisyon onayı, teslim, poster ve ZIP yüklemesi henüz doğrulanmadı.
 - Bu liste izleme amaçlıdır; hiçbir teslim/onay işleminin tamamlandığını ileri sürmez.
@@ -45,3 +45,6 @@ Bu yayınlar Python kütüphanelerinin genel işlevleri için literatür niteli�
 ## Yazılım bölümüyle sınırlı görev kapsamı
 
 Bu çalışma kapsamında danışman onayı, gönderim, sergi ve komisyon işlemleri yürütülmez. Ekip tarafından ayrıca tamamlanır. Resmî EEM yazım kılavuzu üzerinde 12 punto, 1,5 satır aralığı, üç kademeli başlık, şekil/tablo atıfları ve köşeli parantezli kaynak düzeni kontrol edilmiştir. Belgenin diğer bölümleri ve bütün belgeye ait sayfa geometrisi bu düzenleme kapsamı dışındadır.
+
+
+**CI kanıtı:** [GitHub Actions #1](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions/runs/50150530650) — 26/26 bağımsız eğitim testi ve örnek çıktı üretimi başarılı (17 Aralık 2026, push koşumu).
