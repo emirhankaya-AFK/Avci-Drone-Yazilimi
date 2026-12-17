@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Yönelim Laboratuvarı · Görsel demonstrasyon</title>
+<style>
+:root{--bg:#10181c;--panel:#18242a;--line:#304047;--ink:#eaf4f5;--muted:#a0b6bb;--accent:#65e6ce;--amber:#f3c987}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer;background:#22333a;border:1px solid #40545b;border-radius:8px;padding:.65rem .9rem;min-height:44px}button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid transparent}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.primary{background:var(--accent);color:#102522;font-weight:700;border-color:var(--accent)}button[aria-current="step"]{border-color:var(--accent);background:#233f40;color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding:18px clamp(14px,4vw,48px);border-bottom:1px solid var(--line);background:#142126}header h1{font-size:clamp(18px,3vw,27px);margin:0;letter-spacing:-.025em}.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.085em;color:var(--muted)}.pill{border:1px solid #41615d;color:var(--accent);border-radius:100px;padding:6px 11px;font-size:12px}
+main{max-width:1300px;margin:auto;padding:24px clamp(12px,3vw,36px)}.notice{background:#27302b;border-left:3px solid var(--amber);color:#f5dcb1;padding:12px 15px;margin:0 0 20px;border-radius:5px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,310px);gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}.pad{padding:18px}.panel h2{font-size:16px;margin:0 0 12px}.heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.scene-title{font-size:clamp(22px,4vw,34px);line-height:1.2;margin:12px 0 4px;color:var(--ink)}.muted{color:var(--muted);margin:0}
+.stage{height:clamp(230px,39vw,410px);position:relative;overflow:hidden;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse at 50% 35%,#2a4148,#142126 66%);border-block:1px solid var(--line)}.stage:before{content:"";position:absolute;inset:50% -20% -65%;background-image:linear-gradient(#59777b42 1px,transparent 1px),linear-gradient(90deg,#59777b42 1px,transparent 1px);background-size:32px 32px;transform:perspective(240px) rotateX(55deg);transform-origin:top;z-index:-1}.axis{position:absolute;display:grid;place-items:center;width:174px;height:174px;border:1px dashed #476365;border-radius:50%;opacity:.65}.axis:before,.axis:after{position:absolute;content:"";background:#48666b}.axis:before{width:100%;height:1px}.axis:after{height:100%;width:1px}.model{height:124px;width:178px;position:relative;transform:rotate(-18deg) scale(.85);transition:transform .75s cubic-bezier(.2,.7,.3,1);filter:drop-shadow(0 13px 12px #0008)}.model .wing{position:absolute;inset:30% 0 20%;background:linear-gradient(155deg,#a3babd,#46636d 76%);clip-path:polygon(0 42%,42% 4%,58% 4%,100% 42%,95% 79%,62% 60%,50% 100%,38% 60%,5% 79%)}.model .body{position:absolute;top:4%;bottom:4%;left:42%;right:42%;background:linear-gradient(100deg,#2c4249,#aec6c8 42%,#50737b 100%);border-radius:48% 48% 18% 18%;border:1px solid #bcdbd8}.model .tip{position:absolute;top:9%;left:46%;width:8%;height:15%;background:#65e6ce;border-radius:50% 50% 15% 15%;box-shadow:0 0 12px #65e6ce66}
+.model[data-pose="vertical"]{transform:rotate(0deg) scale(.9) translateY(-20px)}.model[data-pose="horizontal"]{transform:rotate(90deg) scale(.9)}.model[data-pose="right"]{transform:rotate(135deg) scale(.9)}.model[data-pose="left"]{transform:rotate(-135deg) scale(.9)}.stage-caption{position:absolute;left:15px;bottom:12px;font-size:12px;color:var(--muted)}.stage-tag{position:absolute;right:15px;top:12px;font-size:11px;color:var(--muted);letter-spacing:.05em}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}.progress{height:5px;background:#33474b;border-radius:9px;overflow:hidden;margin-top:14px}.progress div{background:var(--accent);height:100%;transition:width .25s}.scene-list{display:grid;gap:8px}.scene-list button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:5px}.scene-list small{color:var(--muted)}.secondary{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.logs{list-style:none;margin:0;padding:0;max-height:262px;overflow:auto}.logs li,.tests li{border-top:1px solid var(--line);padding:8px 0;font-size:13px}.logs time{font-variant-numeric:tabular-nums;color:var(--muted);margin-right:8px}.tests{padding:0;list-style:none;margin:0;max-height:262px;overflow:auto}.tests li{display:flex;justify-content:space-between;gap:12px}.pass{color:var(--accent)}.fail{color:#ff9292;}.summary{font-weight:700;color:var(--accent);margin:0 0 9px}.hint{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:780px){.layout,.secondary{grid-template-columns:1fr}.scene-list{grid-template-columns:repeat(2,minmax(0,1fr))}.pad{padding:14px}.controls button{flex:1 0 auto}}@media(max-width:360px){.scene-list{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.model,.progress div{transition:none}}
+</style>
+</head>
+<body>
+<header><div><div class="label">Akademik görsel çalışma</div><h1>Yönelim Laboratuvarı</h1></div><span class="pill">Çevrim dışı · Sentetik</span></header>
+<main>
+<p class="notice">Bu sayfa yalnızca hareketli şematik sunumdur. Ölçekli mühendislik modeli, uçuş dinamiği, gerçek telemetri, donanım bağlantısı veya araç kontrolü içermez.</p>
+<div class="layout">
+<section class="panel" aria-labelledby="viewer-title">
+<div class="pad"><div class="heading"><h2 id="viewer-title">Görsel sahne</h2><span id="status" class="pill" role="status">Hazır</span></div><div class="label" id="counter">Sahne 1 / 6</div><h3 class="scene-title" id="scene-title">Başlangıç</h3><p class="muted" id="description">Modelin nötr görünümü.</p></div>
+<div class="stage" role="img" aria-label="Ölçeksiz, şematik yönelim görseli"><div class="axis"></div><div class="model" id="model" data-pose="neutral"><div class="wing"></div><div class="body"></div><div class="tip"></div></div><span class="stage-tag">ŞEMATİK · ÖLÇEKSİZ</span><span class="stage-caption">Sadece görsel konum</span></div>
+<div class="pad"><div class="progress" aria-hidden="true"><div id="progress" style="width:16.67%"></div></div>
+<div class="controls"><button class="primary" type="button" id="play">Oynat</button><button type="button" id="pause">Duraklat</button><button type="button" id="prev">Önceki</button><button type="button" id="next">Sonraki</button><button type="button" id="reset">Sıfırla</button></div><p class="hint">Klavye: sol/sağ ok sahne değiştirir · Boşluk oynatır/duraklatır. Dokunmatik kullanım desteklenir.</p></div>
+</section>
+<aside class="panel pad"><h2>Sahne dizisi</h2><div class="scene-list" id="scenes"></div><p class="hint">Sahne seçimi otomatik oynatmayı durdurur ve yalnızca görseli değiştirir.</p></aside>
+</div>
+<div class="secondary">
+<section class="panel pad"><h2>Olay günlüğü</h2><ol class="logs" id="logs" aria-label="Olay günlüğü"></ol></section>
+<section class="panel pad"><h2>İç mantık testleri</h2><p id="summary" class="summary"></p><ul class="tests" id="results"></ul><p class="hint">Yalnızca sahne oynatıcısının durum yönetimini test eder. Fiziksel veya uçuş doğrulaması değildir.</p></section>
+</div>
+<noscript><p class="notice">Görsel oynatıcı için JavaScript etkin olmalıdır.</p></noscript>
+</main>
+<script>
+"use strict";
+const core=(function makeDemoCore(){
+  const scenes=[
+    {name:"Başlangıç",desc:"Modelin nötr görünümü.",pose:"neutral"},
+    {name:"Dikey görünüm",desc:"Dikey konumun şematik gösterimi.",pose:"vertical"},
+    {name:"Yatay görünüm",desc:"Yatay konumun şematik gösterimi.",pose:"horizontal"},
+    {name:"Sağa yönelim",desc:"Sağa yönelmiş örnek model görünümü.",pose:"right"},
+    {name:"Sola yönelim",desc:"Sola yönelmiş örnek model görünümü.",pose:"left"},
+    {name:"Son görünüm",desc:"Örnek görsel dizinin tamamlanması.",pose:"neutral"}
+  ];
+  const initial=(generation=0)=>({index:0,status:"ready",generation,events:["Gösterim hazır."]});
+  const add=(s,status,index,msg)=>({...s,status,index,generation:s.generation+1,events:[msg,...s.events].slice(0,30)});
+  function reduce(s,a){
+    if(!s||!a)return s;
+    switch(a.type){
+      case "PLAY": return add(s,"playing",s.index===scenes.length-1?0:s.index,"Oynatma başlatıldı.");
+      case "PAUSE": return s.status==="playing"?add(s,"paused",s.index,"Oynatma duraklatıldı."):s;
+      case "RESET": return initial(s.generation+1);
+      case "SELECT": return Number.isInteger(a.index)&&a.index>=0&&a.index<scenes.length?add(s,"review",a.index,"Sahne: "+scenes[a.index].name):s;
+      case "STEP": return a.delta===1||a.delta===-1?reduce(s,{type:"SELECT",index:Math.max(0,Math.min(scenes.length-1,s.index+a.delta))}):s;
+      case "TICK":{
+        if(s.status!=="playing"||s.generation!==a.generation)return s;
+        const next=s.index+1;
+        if(next>=scenes.length)return add(s,"completed",s.index,"Gösterim tamamlandı.");
+        return add(s,next===scenes.length-1?"completed":"playing",next,"Sahne: "+scenes[next].name);
+      }
+      default:return s;
+    }
+  }
+  function runTests(){
+    const results=[];
+    const test=(name,fn)=>{try{results.push({name,pass:!!fn()})}catch(e){results.push({name,pass:false,error:String(e)})}};
+    const play=()=>reduce(initial(),{type:"PLAY"});
+    const tick=s=>reduce(s,{type:"TICK",generation:s.generation});
+    test("Başlangıç durumu",()=>initial().index===0&&initial().status==="ready");
+    test("Oynatma başlar",()=>play().status==="playing");
+    test("Zamanlayıcı bir sahne ilerletir",()=>tick(play()).index===1);
+    test("Duraklatma sahneyi korur",()=>{const s=tick(play());const p=reduce(s,{type:"PAUSE"});return p.index===1&&p.status==="paused"});
+    test("Eski zamanlayıcı duraklatma sonrası etkisiz",()=>{const s=play();const p=reduce(s,{type:"PAUSE"});return reduce(p,{type:"TICK",generation:s.generation})===p;});
+    test("Elle seçim oynatmayı iptal eder",()=>{const s=play();const p=reduce(s,{type:"SELECT",index:3});return p.status==="review"&&p.index===3&&reduce(p,{type:"TICK",generation:s.generation})===p;});
+    test("Sıfırlama tüm görsel durumu temizler",()=>{const s=tick(play());const p=reduce(s,{type:"RESET"});return p.index===0&&p.status==="ready"&&p.events.length===1;});
+    test("Sıfırlama eski zamanlayıcıyı geçersiz kılar",()=>{const s=play();const p=reduce(s,{type:"RESET"});return reduce(p,{type:"TICK",generation:s.generation})===p;});
+    test("Geçersiz sahne reddedilir",()=>{const s=initial();return reduce(s,{type:"SELECT",index:-1})===s&&reduce(s,{type:"SELECT",index:999})===s&&reduce(s,{type:"SELECT",index:1.5})===s;});
+    test("Önceki/sonraki sınırları korunur",()=>{let s=reduce(initial(),{type:"STEP",delta:-1});s=reduce(s,{type:"SELECT",index:scenes.length-1});return reduce(s,{type:"STEP",delta:1}).index===scenes.length-1;});
+    test("Dizi son sahnede tamamlanır",()=>{let s=play();for(let i=0;i<scenes.length;i++)s=tick(s);return s.status==="completed"&&s.index===scenes.length-1;});
+    test("Tamamlanan dizi yeniden başlatılır",()=>{let s=reduce(initial(),{type:"SELECT",index:scenes.length-1});s=reduce(s,{type:"PLAY"});return s.status==="playing"&&s.index===0;});
+    test("Olay geçmişi sınırlı",()=>{let s=initial();for(let i=0;i<100;i++)s=reduce(s,{type:"SELECT",index:2});return s.events.length===30;});
+    test("Testler gerçek arayüz durumunu değiştirmez",()=>{const s=play();const p=reduce(s,{type:"SELECT",index:2});return s.index===0&&s.status==="playing"&&p!==s;});
+    return results;
+  }
+  return {scenes,initial,reduce,runTests};
+})();
+const el=id=>document.getElementById(id);
+const labels={ready:"Hazır",playing:"Oynatılıyor",paused:"Duraklatıldı",review:"Sahne inceleme",completed:"Tamamlandı"};
+let state=core.initial(),timer=null,times=[new Date().toLocaleTimeString("tr-TR")];
+const sceneButtons=core.scenes.map((scene,index)=>{
+  const button=document.createElement("button");button.type="button";
+  const name=document.createElement("span");name.textContent=scene.name;
+  const number=document.createElement("small");number.textContent=String(index+1).padStart(2,"0");
+  button.append(name,number);button.addEventListener("click",()=>dispatch({type:"SELECT",index}));
+  el("scenes").append(button);return button;
+});
+function render(){
+  const scene=core.scenes[state.index];
+  el("status").textContent=labels[state.status];el("counter").textContent="Sahne "+(state.index+1)+" / "+core.scenes.length;
+  el("scene-title").textContent=scene.name;el("description").textContent=scene.desc;el("model").dataset.pose=scene.pose;
+  el("progress").style.width=((state.index+1)/core.scenes.length*100)+"%";
+  el("play").disabled=state.status==="playing";el("pause").disabled=state.status!=="playing";el("prev").disabled=state.index===0;el("next").disabled=state.index===core.scenes.length-1;
+  sceneButtons.forEach((button,i)=>i===state.index?button.setAttribute("aria-current","step"):button.removeAttribute("aria-current"));
+  const items=state.events.map((msg,i)=>{const li=document.createElement("li");const time=document.createElement("time");time.textContent=times[i]||"–";const span=document.createElement("span");span.textContent=msg;li.append(time,span);return li;});el("logs").replaceChildren(...items);
+}
+function schedule(){
+  if(timer!==null){clearTimeout(timer);timer=null;}
+  if(state.status==="playing"){const generation=state.generation;timer=setTimeout(()=>dispatch({type:"TICK",generation}),1600);}
+}
+function dispatch(action){
+  const previous=state;const updated=core.reduce(state,action);if(updated===previous)return;
+  state=updated;const now=new Date().toLocaleTimeString("tr-TR");
+  times=action.type==="RESET"?[now]:[now,...times].slice(0,30);
+  render();schedule();
+}
+el("play").addEventListener("click",()=>dispatch({type:"PLAY"}));
+el("pause").addEventListener("click",()=>dispatch({type:"PAUSE"}));
+el("prev").addEventListener("click",()=>dispatch({type:"STEP",delta:-1}));
+el("next").addEventListener("click",()=>dispatch({type:"STEP",delta:1}));
+el("reset").addEventListener("click",()=>dispatch({type:"RESET"}));
+document.addEventListener("keydown",event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.repeat||event.target.closest("button,input,textarea,select,[contenteditable]"))return;
+  const actions={ArrowLeft:{type:"STEP",delta:-1},ArrowRight:{type:"STEP",delta:1}," ":{type:state.status==="playing"?"PAUSE":"PLAY"}};
+  if(actions[event.key]){event.preventDefault();dispatch(actions[event.key]);}
+});
+window.addEventListener("pagehide",()=>{if(timer!==null)clearTimeout(timer);timer=null;if(state.status==="playing")dispatch({type:"PAUSE"});});
+const results=core.runTests(),passed=results.filter(r=>r.pass).length;
+el("summary").textContent=passed+"/"+results.length+" test başarılı";
+if(passed!==results.length)el("summary").className="summary fail";
+results.forEach(result=>{const li=document.createElement("li"),name=document.createElement("span"),label=document.createElement("span");name.textContent=result.name;label.className=result.pass?"pass":"fail";label.textContent=result.pass?"GEÇTİ":"KALDI";li.append(name,label);el("results").append(li);});
+render();
+</script>
+</body>
+</html>
