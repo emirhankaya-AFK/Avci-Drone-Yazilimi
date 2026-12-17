@@ -1,8 +1,11 @@
 # Academic Data Lab — sıfırdan Python ile veri raporlama
 
+**Türkçe** · [🇬🇧 English](README.en.md)
+
 ## Başlangıç rehberleri
 
 - [Sıfırdan kurulum, indirme ve çalıştırma rehberi](docs/REHBER.md)
+- [Installation and usage guide (English)](docs/GUIDE.en.md)
 - [Yazılım kapsamı ve kodların konumu](docs/YAZILIM_KAPSAMI.md)
 - [Yerel test sonuçları](TEST_RESULTS.md)
 - [SUBÜ 2026–2027 teslim takvimi ve kontrol listesi](docs/SUBU_TESLIM_TAKIBI.md)
