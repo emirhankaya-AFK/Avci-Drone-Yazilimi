@@ -10,3 +10,13 @@
 - Elde edilen örnek standart sapması: 1,8708 °C.
 
 Bu kayıt yerel çalıştırmayı belgeler. GitHub Actions koşumu veya gerçek fiziksel deney sonucunu ifade etmez.
+
+## Genişletilmiş yerel doğrulama — 17 Aralık 2026
+
+Python 3.12.16, `python -m unittest discover -s tests -v`: **26/26 başarılı** (18 önceki + 8 yeni test). `python -m compileall -q lab.py tests` başarılı.
+
+Yeni testler: yardım, tanınmayan argüman, farklı çalışma dizini, dosya olarak seçilmiş geçersiz çıktı yolu, iki bağımsız çalıştırmada byte düzeyinde aynı çıktı, SVG sütun sayısı ve JSON örnek sayısı tutarlılığı, UTF-8 BOM ve tüm beklenen istatistiklerin doğrulanması.
+
+Örnek veri hâlâ sentetik sınıf sıcaklığıdır. Sonuçlar donanım, uçuş veya fiziksel deney doğrulaması değildir. GitHub Actions henüz doğrulanmamıştır.
+
+Testlerin eklendiği commit: `e3cb523106ed9a27b836512e1ed5e9ab3494e339`.
