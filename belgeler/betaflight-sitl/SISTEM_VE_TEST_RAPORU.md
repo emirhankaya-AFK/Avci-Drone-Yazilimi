@@ -25,3 +25,6 @@ Mevcut fizik modeli ile CAD yerleşiminin uyumu doğrulanmamıştır. Kütle, a�
 
 ## Video
 Video daha sonra `belgeler/betaflight-sitl/video/` altında belgelenecektir. Kayıt eklendiğinde kapsamı ve doğrulama durumu belirtilecektir.
+
+## Arayüz düzeltmesi
+Görüntüleyici açılış ekranından donanım bağlantısı olmadan açılabilir. Çevrimdışı önbellek bildirimi artık otomatik olarak modal pencere açmaz. Tarayıcıda açma, sıfırlama ve kapatma akışı başarıyla kontrol edildi. Bu değişiklikler fizik modelini değiştirmez.
