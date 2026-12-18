@@ -1,0 +1,32 @@
+/* Betaflight tema değişkenleriyle kullanılır. */
+:root {
+    --color-avci-flight-ground: rgb(37, 94, 49);
+    --color-avci-viewer-background: rgb(11, 19, 32);
+}
+.static-model-viewer {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+
+    .static-model-viewer__stage {
+        position: relative;
+        width: 100%;
+        height: clamp(280px, 42vw, 520px);
+        overflow: hidden;
+        border-radius: 0.5rem;
+        background: var(--color-avci-viewer-background);
+    }
+
+    canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+    }
+
+    .static-model-viewer__status {
+        position: absolute;
+        inset: 1rem auto auto 1rem;
+        color: var(--color-neutral-100);
+    }
+}

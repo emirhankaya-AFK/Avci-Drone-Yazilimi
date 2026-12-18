@@ -1,0 +1,17 @@
+{
+  "staticModelViewerTitle": {
+    "message": "3D model viewer"
+  },
+  "staticModelViewerHelp": {
+    "message": "Drag to rotate the view. Scroll to zoom. The model is displayed at an illustrative scale."
+  },
+  "staticModelViewerReset": {
+    "message": "Reset camera · 30°"
+  },
+  "staticModelViewerLoading": {
+    "message": "Loading model…"
+  },
+  "staticModelViewerError": {
+    "message": "The 3D model could not be displayed."
+  }
+}
