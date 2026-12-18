@@ -13,5 +13,11 @@
   },
   "staticModelViewerError": {
     "message": "The 3D model could not be displayed."
+  },
+  "staticModelViewerOpen": {
+    "message": "Open 3D model viewer"
+  },
+  "staticModelViewerClose": {
+    "message": "Close 3D model viewer"
   }
 }

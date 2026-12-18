@@ -36,7 +36,7 @@
  */
 import { ref } from "vue";
 import UiBox from "../elements/UiBox.vue";
-import { useStaticModelViewer } from "./useStaticModelViewer";
+import { useStaticModelViewer } from "../../composables/setup/useStaticModelViewer";
 
 const canvas = ref<HTMLCanvasElement | null>(null);
 const { status, resetView } = useStaticModelViewer(canvas);
