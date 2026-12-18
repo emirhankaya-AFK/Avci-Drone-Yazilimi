@@ -19,6 +19,19 @@ from sitl_ucus_sunucusu import (
 
 
 class AvciSitlPhysicsTests(unittest.TestCase):
+    def test_velocity_metrics_keep_vertical_direction_and_convert_units(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="avci_velocity_units_") as directory:
+            engine = AvciDronePhysicsEngine(Path(__file__), Path(directory))
+            for sign in (1.0, -1.0):
+                engine.vel = [3.0 * sign, 4.0 * sign, 12.0 * sign]
+                snapshot = engine.snapshot()
+                self.assertEqual(snapshot["horizontal_speed_ms"], 5.0)
+                self.assertEqual(snapshot["speed_ms"], 5.0)
+                self.assertEqual(snapshot["speed_3d_ms"], 13.0)
+                self.assertEqual(snapshot["speed_3d_kmh"], 46.8)
+                self.assertEqual(snapshot["vspeed_ms"], 12.0 * sign)
+                self.assertEqual(snapshot["physical_model_status"], "unvalidated")
+
     def test_stl_and_motor_inventory(self) -> None:
         self.assertEqual(len(STL_VOLUMES_CM3), 6)
         self.assertAlmostEqual(sum(STL_VOLUMES_CM3.values()), 425.03, places=1)

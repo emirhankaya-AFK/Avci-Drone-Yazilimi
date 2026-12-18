@@ -538,6 +538,7 @@ class AvciDronePhysicsEngine:
             aux2 = self.rc_channels[5]
             flight_mode = "ANGLE" if aux2 < 1350 else ("HORIZON" if aux2 < 1750 else "ACRO")
             speed_h = math.hypot(self.vel[0], self.vel[1])
+            speed_3d = math.hypot(*self.vel)
             return {
                 "t": round(self.t_sim, 2),
                 "boot_ready": boot_ready,
@@ -551,7 +552,12 @@ class AvciDronePhysicsEngine:
                 "rpy_deg": [round(rpy[0], 2), round(rpy[1], 2), round(rpy[2], 2)],
                 "altitude_m": round(self.pos[2], 2),
                 "speed_ms": round(speed_h, 2),
+                "horizontal_speed_ms": round(speed_h, 2),
+                "speed_3d_ms": round(speed_3d, 2),
+                "speed_3d_kmh": round(speed_3d * 3.6, 2),
                 "vspeed_ms": round(self.vel[2], 2),
+                "physical_model_status": "unvalidated",
+                "motor_geometry_source": "legacy_fixed_quad_x",
                 "motors": motors,
                 "rpm": rpms,
                 "rc": self.rc_channels[:8],

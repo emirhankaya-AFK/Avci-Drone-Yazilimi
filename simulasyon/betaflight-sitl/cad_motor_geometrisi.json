@@ -1,0 +1,83 @@
+{
+  "purpose": "CAD geometry audit; not a validated flight model",
+  "source_file": "../model-inceleme/modeller/MidBody.stl",
+  "source_sha256": "3cdb44847b3840b9cdaa5c280c15226593301d87234c3f40a838b42a4020bebc",
+  "source_units": "unspecified",
+  "source_units_to_m": null,
+  "geometry_evidence": {
+    "shaft_floor_plane_x": 172.0,
+    "shaft_floor_radius_source_units": 6.0,
+    "nearby_mount_surface_plane_x": 175.0,
+    "pattern": "cross around source X axis",
+    "note": "Axis candidates inferred from four equal planar round patches. The geometric axis is unsigned; thrust sign and motor rotation cannot be read from STL."
+  },
+  "motor_axis_candidates": [
+    {
+      "id": "CAD_M1",
+      "point_source_units": [
+        172.0,
+        105.0,
+        0.0
+      ],
+      "unsigned_axis_source": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "thrust_direction_source": null,
+      "spin_direction": null
+    },
+    {
+      "id": "CAD_M2",
+      "point_source_units": [
+        172.0,
+        0.0,
+        105.0
+      ],
+      "unsigned_axis_source": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "thrust_direction_source": null,
+      "spin_direction": null
+    },
+    {
+      "id": "CAD_M3",
+      "point_source_units": [
+        172.0,
+        -105.0,
+        0.0
+      ],
+      "unsigned_axis_source": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "thrust_direction_source": null,
+      "spin_direction": null
+    },
+    {
+      "id": "CAD_M4",
+      "point_source_units": [
+        172.0,
+        0.0,
+        -105.0
+      ],
+      "unsigned_axis_source": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "thrust_direction_source": null,
+      "spin_direction": null
+    }
+  ],
+  "physical_inputs_required": {
+    "total_mass_kg": null,
+    "center_of_mass_source_units": null,
+    "inertia_kg_m2": null,
+    "motor_propeller_thrust_curve": null,
+    "note": "The old 646.6 g and thrust inputs are provisional and do not validate this vehicle."
+  }
+}
