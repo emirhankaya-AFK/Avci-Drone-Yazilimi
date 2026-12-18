@@ -1,0 +1,51 @@
+name: Visual demo checks
+
+on:
+  push:
+    branches: [academic-data-lab-20261217]
+    paths:
+      - 'simulasyon/web/**'
+      - '.github/workflows/visual-demo.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  visual-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout only for presentation tests
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run standalone presentation checks
+        run: node --test simulasyon/web/test-demo.cjs
+      - name: Browser smoke check and screenshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p visual-demo-artifact
+          cp simulasyon/web/index.html visual-demo-artifact/index.html
+          chrome="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          "$chrome" --version
+          url="file://$PWD/simulasyon/web/index.html"
+          profile="$(mktemp -d)"
+          "$chrome" --headless --disable-gpu --no-first-run --no-default-browser-check --user-data-dir="$profile" --dump-dom "$url" > visual-demo-artifact/rendered.html
+          grep -F '14/14 test başarılı' visual-demo-artifact/rendered.html
+          for spec in '1280,900:desktop' '390,844:mobile'; do
+            size="${spec%%:*}"
+            name="${spec##*:}"
+            profile="$(mktemp -d)"
+            "$chrome" --headless --disable-gpu --no-first-run --no-default-browser-check --user-data-dir="$profile" --window-size="$size" --screenshot="$PWD/visual-demo-artifact/$name.png" "$url"
+            test -s "visual-demo-artifact/$name.png"
+          done
+      - name: Save standalone demo and browser evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-demo
+          path: visual-demo-artifact/
+          if-no-files-found: error
+          retention-days: 14
