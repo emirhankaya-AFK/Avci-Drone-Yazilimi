@@ -1,0 +1,19 @@
+{
+  "app": "Betaflight App",
+  "version": "2026.12.2",
+  "url": "https://app.betaflight.com/",
+  "platform": "Ubuntu 24.04, Chrome 159.0.8154.107",
+  "capture": "Resmî web uygulamasından doğrudan ekran görüntüsü",
+  "viewport": [
+    1440,
+    1080
+  ],
+  "date": "2026-12-18",
+  "preferences": {
+    "units": "Metric",
+    "darkTheme": "On",
+    "uiScale": "100%"
+  },
+  "hardwareConnected": false,
+  "screenshots": 4
+}

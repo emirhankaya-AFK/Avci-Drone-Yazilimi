@@ -1,5 +1,12 @@
 # VTOL tasarım projesi: Betaflight entegrasyon planı ve yazılım prototipleri
 
+## Betaflight arayüz kaydı
+
+Resmî Betaflight App ekranları, uygulama tercihleri ve Word raporu için
+[Betaflight belgesini](belgeler/betaflight/README.md) açın.
+Kayıt, kullanıcının isteğiyle uçuş kartı bağlanmadan hazırlandı.
+
+
 ## 1. Projenin amacı
 
 Bu depo, dört motorlu ve servosuz VTOL tail-sitter bitirme çalışmasının yazılım tasarımını, planlanan Betaflight entegrasyonunu ve bilgisayarda çalıştırılabilen prototipleri belgeler. Türkçe hazırlanacak olan kaynak kodlar ve kullanım kılavuzu, yazılımın anlaşılabilir, tekrar üretilebilir ve test edilebilir olmasını amaçlar.
