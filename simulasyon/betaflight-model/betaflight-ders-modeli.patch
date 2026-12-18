@@ -51,10 +51,10 @@ index b8bac98..b32193b 100644
      setup(props, { emit }) {
 diff --git a/src/components/tabs/AvciSitlFlightSim.vue b/src/components/tabs/AvciSitlFlightSim.vue
 new file mode 100644
-index 0000000..00ab982
+index 0000000..5038629
 --- /dev/null
 +++ b/src/components/tabs/AvciSitlFlightSim.vue
-@@ -0,0 +1,1047 @@
+@@ -0,0 +1,1051 @@
 +<template>
 +    <UiBox title="Avcı Drone — Betaflight SITL Canlı 3D Uçuş Simülasyonu (6-DOF Fizik & Kumanda)" type="neutral">
 +        <div class="avci-sitl-root" tabindex="0" ref="rootEl" @keydown="onKeyDown" @keyup="onKeyUp">
@@ -738,7 +738,11 @@ index 0000000..00ab982
 +        );
 +        const desiredCam = droneRoot.position.clone().add(backOffset);
 +        desiredCam.y = Math.max(0.45, desiredCam.y);
-+        camera.position.lerp(desiredCam, 0.14);
++        if (new URLSearchParams(globalThis.location.search).get("sunum") === "dikey") {
++            camera.position.copy(desiredCam);
++        } else {
++            camera.position.lerp(desiredCam, 0.14);
++        }
 +        camera.lookAt(droneRoot.position.x, droneRoot.position.y + 0.15, droneRoot.position.z);
 +    } else if (cameraMode.value === "fpv") {
 +        const noseOffset = new THREE.Vector3(0, 0.08, -0.22).applyEuler(droneRoot.rotation);
