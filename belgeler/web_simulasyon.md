@@ -61,3 +61,20 @@ bu çalışma sırasında Python testleri yeniden çalıştırılmamıştır.
 ## Kapsam dışı
 Gerçek uçuş kontrolü, sensör ölçümü, motor çıkışı, fizik modellemesi,
 donanım iletişimi, hedef tespiti/takibi ve operasyonel yapılandırma.
+
+## 18 Aralık 2026 — GitHub Actions doğrulaması
+
+Test edilen commit: `450cc690fd02498da0e7888334932ec413f1672a`
+
+- Push olayının doğal olarak tetiklediği [Visual demo checks](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions/runs/50297386442): başarılı.
+- `node --test simulasyon/web/test-demo.cjs`: 13/13 dış test, 0 hata.
+- Google Chrome headless 159.0.8154.58: sayfa açılışı ve 14/14 gömülü test metni doğrulandı.
+- 1280×900 ve 390×844 ekran görüntüsü oluşturma adımları başarılı; `visual-demo` adlı arşivde HTML, render çıktısı ve iki ekran görüntüsü bulunur. Arşiv 14 gün süreyle saklanır.
+- Mevcut [Python testleri](https://github.com/emirhankaya-AFK/Avci-Drone-Yazilimi/actions/runs/50297386440): Python 3.10 ve 3.12 üzerinde ayrı ayrı 16/16 başarılı; mevcut iş akışına veya Python koduna değişiklik yapılmamıştır.
+
+Headless tarayıcıda açılış ve görüntü üretimi, gerçek cihazda etkileşim veya gözle yerleşim kabulünün yerine geçmez. PC kontrolü ve akademik görsel referansların kaydedilmesi için [görsel kabul kaydı](web_kabul_kaydi.md) henüz doldurulmamıştır. Bu doğrulama fiziksel uçuş ya da donanım testi değildir.
+
+Yerel, bağımsız web testi için Node.js ile:
+```sh
+node --test simulasyon/web/test-demo.cjs
+```
