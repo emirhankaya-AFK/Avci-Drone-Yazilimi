@@ -51,10 +51,10 @@ index b8bac98..b32193b 100644
      setup(props, { emit }) {
 diff --git a/src/components/tabs/AvciSitlFlightSim.vue b/src/components/tabs/AvciSitlFlightSim.vue
 new file mode 100644
-index 0000000..f2ee78a
+index 0000000..2bcd352
 --- /dev/null
 +++ b/src/components/tabs/AvciSitlFlightSim.vue
-@@ -0,0 +1,1066 @@
+@@ -0,0 +1,1044 @@
 +<template>
 +    <UiBox title="Avcı Drone — Betaflight SITL Canlı 3D Uçuş Simülasyonu (6-DOF Fizik & Kumanda)" type="neutral">
 +        <div class="avci-sitl-root" tabindex="0" ref="rootEl" @keydown="onKeyDown" @keyup="onKeyUp">
@@ -549,30 +549,8 @@ index 0000000..f2ee78a
 +    droneRoot = new THREE.Group();
 +    scene.add(droneRoot);
 +
-+    // 4 Pervane diski (5x5 inç görsel rotorlar)
++    // Motor konumları doğrulanana kadar ek rotor geometrisi gösterilmez.
 +    propMeshes = [];
-+    const propOffsets: [number, number, number, number][] = [
-+        [0.22, 0.06, 0.22, 0xef4444],  // M1 Sağ Arka
-+        [0.22, 0.06, -0.22, 0x22c55e], // M2 Sağ Ön
-+        [-0.22, 0.06, 0.22, 0xef4444], // M3 Sol Arka
-+        [-0.22, 0.06, -0.22, 0x22c55e],// M4 Sol Ön
-+    ];
-+    for (const [px, py, pz, col] of propOffsets) {
-+        const pGroup = new THREE.Group();
-+        pGroup.position.set(px, py, pz);
-+        const blade = new THREE.Mesh(
-+            new THREE.BoxGeometry(0.24, 0.008, 0.028),
-+            new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.25 }),
-+        );
-+        const disc = new THREE.Mesh(
-+            new THREE.CylinderGeometry(0.12, 0.12, 0.004, 24),
-+            new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.22 }),
-+        );
-+        pGroup.add(blade);
-+        pGroup.add(disc);
-+        droneRoot.add(pGroup);
-+        propMeshes.push(pGroup);
-+    }
 +
 +    const loader = new GLTFLoader();
 +    loader.load(
