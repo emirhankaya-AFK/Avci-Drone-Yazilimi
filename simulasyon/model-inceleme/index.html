@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model inceleme — Yönelim Laboratuvarı</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#e6eef4;background:#101a21;color-scheme:dark}*{box-sizing:border-box}body{margin:0}header{padding:22px 28px;border-bottom:1px solid #35434e}header p{color:#a8bdca;margin:8px 0 0}h1{font-size:24px;margin:0}main{display:grid;grid-template-columns:1fr 300px;min-height:80vh}#viewport{position:relative;min-height:600px;min-width:0;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}aside{min-width:0;padding:24px;background:#172630}h2{font-size:16px;margin-top:24px}.row{display:flex;align-items:center;gap:8px;padding:8px 0}input{accent-color:#61dfc8}button{padding:10px 13px;margin:4px 4px 4px 0;background:#223a48;border:1px solid #6d8999;border-radius:6px;color:white;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #61dfc8}button[aria-pressed=true]{background:#22695d}.hint,#status{color:#a8bdca;font-size:13px;line-height:1.6}#status{position:absolute;top:18px;left:20px;right:20px;pointer-events:none}#error{color:#ffbbad}footer{padding:15px 28px;border-top:1px solid #35434e;color:#a8bdca;font-size:13px}.swatch{width:10px;height:10px;border-radius:50%;display:inline-block}label{cursor:pointer}input[type=range]{width:100%}@media(max-width:760px){main{grid-template-columns:1fr}#viewport{height:460px;min-height:0}header{padding:20px}aside{padding:20px}h1{font-size:21px}}
+</style>
+<header><h1>Model inceleme</h1><p>Yönelim Laboratuvarı • Kullanıcı tarafından sağlanan altı STL parçası</p></header>
+<main><section id="viewport" aria-label="Üç boyutlu model görünümü"><div id="status" role="status">Modeller yükleniyor…</div></section>
+<aside><h2>Görünüm</h2><div><button id="iso" aria-pressed="true">Perspektif</button><button id="side" aria-pressed="false">Yan</button><button id="front" aria-pressed="false">Ön</button></div><button id="reset">Görünümü sıfırla</button><h2>Parçalar</h2><div id="parts"></div><label class="row"><input id="wire" type="checkbox">Tel kafes</label><label for="opacity">Gövde saydamlığı <output id="opacity-value">100%</output></label><input id="opacity" type="range" min="20" max="100" value="100" step="10"><p class="hint">Fareyle sürükleyerek döndürün, tekerlekle yakınlaşın. Dokunmatik ekranda tek parmakla döndürün, iki parmakla yakınlaşın.</p><p class="hint">Kaynak koordinatlar korunur. STL birimi tanımlı olmadığı için ölçüler mm olarak yorumlanmaz. Saydamlık yalnızca görünümü değiştirir.</p><p id="error" role="alert"></p></aside></main>
+<footer>Yerel model incelemesi. Kaynak geometrinin görselleştirilmesi ve parçaların görünürlük denetimi.</footer>
+<script type="module">
+import * as THREE from './vendor/three.module.js';
+import {OrbitControls} from './vendor/OrbitControls.js';
+import {STLLoader} from './vendor/STLLoader.js';
+const viewport=document.querySelector('#viewport');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0x101a21);viewport.append(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,1,.1,5000);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=false;
+scene.add(new THREE.HemisphereLight(0xffffff,0x607784,2.5));
+const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(-200,400,300);scene.add(key);
+const group=new THREE.Group();scene.add(group);
+const names=['NoseCone','FrontBody','Hatch','MidBody','CarbonFrame','TailCone'];
+const colors=[0x65e0ca,0xa6bdcc,0xffce7b,0x6ea2bd,0x424d60,0xa3d2d3];
+const labels=['Burun','Ön gövde','Kapak','Orta gövde','Karbon çerçeve','Arka koni'];
+const meshes=[];let target=new THREE.Vector3(),size=1;
+function view(name){const vectors={iso:[-1,0.7,1.1],side:[0,0,1.5],front:[-1.5,0,0]};camera.position.copy(target).add(new THREE.Vector3(...vectors[name]).multiplyScalar(size));controls.target.copy(target);camera.up.set(0,1,0);camera.updateProjectionMatrix();controls.update();document.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',String(b.id===name)));}
+for(const name of ['iso','side','front'])document.querySelector('#'+name).onclick=()=>view(name);
+document.querySelector('#reset').onclick=()=>{document.querySelectorAll('#parts input').forEach(c=>{c.checked=true;});meshes.forEach(m=>{m.visible=true;m.material.wireframe=false;m.material.opacity=1;m.material.transparent=false;m.material.depthWrite=true;});document.querySelector('#wire').checked=false;document.querySelector('#opacity').value=100;document.querySelector('#opacity-value').value='100%';view('iso');};
+document.querySelector('#wire').onchange=e=>meshes.forEach(m=>m.material.wireframe=e.target.checked);
+document.querySelector('#opacity').oninput=e=>{const value=Number(e.target.value)/100;document.querySelector('#opacity-value').value=e.target.value+'%';meshes.forEach((m,i)=>{if(names[i]==='CarbonFrame')return;m.material.opacity=value;m.material.transparent=value<1;m.material.depthWrite=value===1;});};
+try{
+ const loader=new STLLoader();
+ const geometries=await Promise.all(names.map(n=>loader.loadAsync('./modeller/'+n+'.stl')));
+ geometries.forEach((geometry,i)=>{geometry.computeVertexNormals();const material=new THREE.MeshStandardMaterial({color:colors[i],roughness:.65,metalness:.18,side:THREE.DoubleSide});const mesh=new THREE.Mesh(geometry,material);meshes.push(mesh);group.add(mesh);const label=document.createElement('label');label.className='row';const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=true;checkbox.id='part-'+names[i];checkbox.onchange=()=>mesh.visible=checkbox.checked;const dot=document.createElement('span');dot.className='swatch';dot.style.background='#'+colors[i].toString(16).padStart(6,'0');label.append(checkbox,dot,document.createTextNode(labels[i]));document.querySelector('#parts').append(label);});
+ const box=new THREE.Box3().setFromObject(group);box.getCenter(target);size=box.getSize(new THREE.Vector3()).length()*1.05;controls.minDistance=size*.25;controls.maxDistance=size*4;view('iso');
+ document.querySelector('#status').textContent='6 / 6 parça yüklendi';document.body.dataset.ready='true';
+ // Read-only diagnostic snapshot for the local browser verification script.
+ window.modelSnapshot=()=>({visible:meshes.filter(m=>m.visible).length,wireframe:meshes.every(m=>m.material.wireframe),opacity:meshes[0].material.opacity,view:document.querySelector('[aria-pressed="true"]')?.id});
+}catch(error){document.querySelector('#status').textContent='Yükleme tamamlanamadı';document.querySelector('#error').textContent='Yerel HTTP başlatıcısını kullanın. '+error.message;}
+new ResizeObserver(()=>{const w=viewport.clientWidth,h=viewport.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}).observe(viewport);
+let framePending=false;
+function requestRender(){if(framePending)return;framePending=true;requestAnimationFrame(()=>{framePending=false;renderer.render(scene,camera);});}
+controls.addEventListener('change',requestRender);
+document.addEventListener('input',requestRender);
+document.addEventListener('change',requestRender);
+document.addEventListener('click',requestRender);
+new ResizeObserver(requestRender).observe(viewport);
+requestRender();
+</script></html>

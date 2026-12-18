@@ -1,0 +1,16 @@
+{
+  "browser": "159.0.8154.107",
+  "date": "2026-12-18",
+  "checks": [
+    "six_models_loaded",
+    "visibility",
+    "opacity",
+    "wireframe",
+    "reset_all",
+    "mobile_no_overflow",
+    "no_js_error"
+  ],
+  "passed": 7,
+  "screenshots": 4,
+  "renderer": "Chrome headless WebGL"
+}

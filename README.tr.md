@@ -24,3 +24,9 @@ entegrasyonu yoktur. Testler fiziksel uçuş başarımı ölçmez.
 Ayrıntılar: [Web demonstrasyon belgesi](belgeler/web_simulasyon.md) ve
 [akış diyagramı](belgeler/akis_diyagrami.md). Diğer bağımsız akademik veri
 çalışmaları için mevcut [README](README.md) korunmuştur.
+
+## STL model inceleme
+
+Kullanıcı tarafından sağlanan altı parçayı yerel tarayıcıda incelemek için
+[model inceleme ve ayar kaydını](belgeler/model-inceleme/README.md) açın.
+Görseller ve Word raporu aynı klasördedir.

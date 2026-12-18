@@ -1,0 +1,9 @@
+{
+  "threejs": "r170",
+  "urls": {
+    "three.module.js": "https://raw.githubusercontent.com/mrdoob/three.js/r170/build/three.module.js",
+    "OrbitControls.js": "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/jsm/controls/OrbitControls.js",
+    "STLLoader.js": "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/jsm/loaders/STLLoader.js",
+    "LICENSE": "https://raw.githubusercontent.com/mrdoob/three.js/r170/LICENSE"
+  }
+}

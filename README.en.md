@@ -26,3 +26,9 @@ evidence of physical flight performance.
 See [design and verification notes](belgeler/web_simulasyon.md) and
 [flow diagram](belgeler/akis_diyagrami.md). The existing [README](README.md)
 for unrelated academic data work remains unchanged.
+
+## STL model viewer
+
+A local viewer for six supplied STL parts is available in
+`simulasyon/model-inceleme`. The [Turkish setup guide](belgeler/model-inceleme/README.md)
+includes screenshots, display settings and the Word report.

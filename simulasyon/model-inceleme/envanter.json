@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-18",
+  "units": "STL dosyasında birim bilgisi yok",
+  "coordinates": "Kaynak koordinatlar korunur",
+  "models": [
+    {
+      "file": "CarbonFrame.stl",
+      "bytes": 353684,
+      "triangles": 7072,
+      "sha256": "f17a7f42c6b1fc565f5adc96b116d572df1f6d540e284de350c9fb5131254fea"
+    },
+    {
+      "file": "FrontBody.stl",
+      "bytes": 633884,
+      "triangles": 12676,
+      "sha256": "8e14cfc5784713a46cccf79df501f60cd3fe1044bde5d799d9067dc50ee62806"
+    },
+    {
+      "file": "Hatch.stl",
+      "bytes": 90684,
+      "triangles": 1812,
+      "sha256": "9d3c02fe74476fed8a97459a6a0128c2103354763a86b455fc436bdd2d9e7998"
+    },
+    {
+      "file": "MidBody.stl",
+      "bytes": 1768684,
+      "triangles": 35372,
+      "sha256": "3cdb44847b3840b9cdaa5c280c15226593301d87234c3f40a838b42a4020bebc"
+    },
+    {
+      "file": "NoseCone.stl",
+      "bytes": 352584,
+      "triangles": 7050,
+      "sha256": "2215ddfbf467224be56580dbb207f5a5270622bb7dae4f9431596f42b5fec43a"
+    },
+    {
+      "file": "TailCone.stl",
+      "bytes": 335384,
+      "triangles": 6706,
+      "sha256": "9000c50520424f81e506a79056e814f2a242df43161a8ee6aa4f9967ac44bd23"
+    }
+  ]
+}
