@@ -54,3 +54,7 @@ Görseller yeniden çizilmedi. Doğrudan tarayıcı ekran görüntüleri olarak 
 - [Betaflight App kullanım belgesi](https://betaflight.com/docs/wiki/app), erişim 18 Aralık 2026.
 - [Betaflight App](https://app.betaflight.com/), görüntülerin alındığı uygulama, erişim 18 Aralık 2026.
 - [Betaflight indirmeleri](https://downloads.betaflight.com/), erişim 18 Aralık 2026.
+
+## Ders modeliyle sanal deneme
+
+[Modelin Betaflight Setup ekranına eklenmesi ve sanal bağlantı adımları](../betaflight-model/README.md) ayrı kılavuzdadır.

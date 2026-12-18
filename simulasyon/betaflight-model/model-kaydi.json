@@ -1,0 +1,26 @@
+{
+  "purpose": "Visual preview only",
+  "sourceUnits": "unspecified",
+  "displayScale": 0.021341463414634148,
+  "sourceCenter": [
+    149.0,
+    0.0,
+    0.0
+  ],
+  "displayAxes": [
+    "source Y",
+    "negative source Z",
+    "negative source X"
+  ],
+  "sourceSha256": {
+    "CarbonFrame.stl": "f17a7f42c6b1fc565f5adc96b116d572df1f6d540e284de350c9fb5131254fea",
+    "FrontBody.stl": "8e14cfc5784713a46cccf79df501f60cd3fe1044bde5d799d9067dc50ee62806",
+    "Hatch.stl": "9d3c02fe74476fed8a97459a6a0128c2103354763a86b455fc436bdd2d9e7998",
+    "MidBody.stl": "3cdb44847b3840b9cdaa5c280c15226593301d87234c3f40a838b42a4020bebc",
+    "NoseCone.stl": "2215ddfbf467224be56580dbb207f5a5270622bb7dae4f9431596f42b5fec43a",
+    "TailCone.stl": "9000c50520424f81e506a79056e814f2a242df43161a8ee6aa4f9967ac44bd23"
+  },
+  "triangleCount": 70688,
+  "upstreamCommit": "9ed9a74d7091c3e2293f3f89437ae9cf1c62e28a",
+  "generatedSha256": "60f0d3196b28c955e71f0365baa3521cd10aa5af48e9f980623bb6afd1a3e37d"
+}

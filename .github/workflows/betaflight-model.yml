@@ -1,0 +1,51 @@
+name: Betaflight course model
+on:
+  workflow_dispatch:
+  push:
+    branches: [academic-data-lab-20261217]
+    paths:
+      - 'simulasyon/betaflight-model/**'
+      - 'simulasyon/model-inceleme/modeller/**'
+      - '.github/workflows/betaflight-model.yml'
+permissions:
+  contents: read
+jobs:
+  model-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: project
+      - uses: actions/checkout@v4
+        with:
+          repository: betaflight/betaflight-app
+          ref: 9ed9a74d7091c3e2293f3f89437ae9cf1c62e28a
+          path: betaflight
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: betaflight/package-lock.json
+      - name: Apply the course model and virtual preview patch
+        run: python3 project/simulasyon/betaflight-model/uygula.py betaflight
+      - name: Install pinned npm and dependencies
+        working-directory: betaflight
+        run: |
+          npm install --global npm@11.19.0
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check types, changed sources and virtual preview behavior
+        working-directory: betaflight
+        run: |
+          npm run typecheck
+          npx --no-install eslint src/components/tabs/SetupTab.vue src/composables/setup/useCourseModelPreview.ts test/js/composables/setup/useCourseModelPreview.test.ts vite.config.ts
+          npx --no-install vitest run test/js/composables/setup/useCourseModelPreview.test.ts
+      - name: Build the local Betaflight application
+        working-directory: betaflight
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: betaflight-course-model
+          path: betaflight/src/dist/
+          if-no-files-found: error
+          retention-days: 14

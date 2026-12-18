@@ -10,3 +10,5 @@ The user requested documentation without a connected flight controller.
 For the separate Python data analysis work, see the [main README](README.md).
 Earlier standalone visual experiments remain under `simulasyon/web` and
 `simulasyon/model-inceleme`.
+
+The [course-model guide](belgeler/betaflight-model/README.md) documents a local Betaflight build with the supplied STL geometry and virtual attitude preview controls.

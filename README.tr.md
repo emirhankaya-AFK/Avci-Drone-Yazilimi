@@ -1,5 +1,11 @@
 # Betaflight arayüz kaydı ve akademik çalışmalar
 
+## Modelimizle Betaflight denemesi
+
+[Ders modeli, sanal bağlantı ve ayar adımları](belgeler/betaflight-model/README.md).
+Kendi modelimiz Betaflight kaynak kopyasının Setup ekranına eklenmiştir.
+
+
 Resmî Betaflight App 2026.12.2 uygulamasından alınan ekran görüntüleri,
 uygulama tercihleri ve Word raporu [Betaflight belgesinde](belgeler/betaflight/README.md) yer alır.
 Bu kayıt, kullanıcının tercihi doğrultusunda uçuş kartı bağlanmadan hazırlandı.

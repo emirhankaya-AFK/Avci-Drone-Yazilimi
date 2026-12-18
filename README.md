@@ -1,5 +1,11 @@
 # VTOL tasarım projesi: Betaflight entegrasyon planı ve yazılım prototipleri
 
+## Modelimizle Betaflight denemesi
+
+[Ders modeli, sanal bağlantı ve ayar adımları](belgeler/betaflight-model/README.md).
+Kendi modelimiz Betaflight kaynak kopyasının Setup ekranına eklenmiştir.
+
+
 ## Betaflight arayüz kaydı
 
 Resmî Betaflight App ekranları, uygulama tercihleri ve Word raporu için

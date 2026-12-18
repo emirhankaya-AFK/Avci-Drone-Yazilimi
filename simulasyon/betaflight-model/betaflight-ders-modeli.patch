@@ -1,0 +1,204 @@
+diff --git a/locales/en/messages.json b/locales/en/messages.json
+index 6970ffd..f81a6e9 100644
+--- a/locales/en/messages.json
++++ b/locales/en/messages.json
+@@ -9505,5 +9505,33 @@
+     },
+     "speedCurvesCurveMaxHelp": {
+         "message": "The hyperbolic curves max value limit, *0.01"
++    },
++    "courseModelPreviewTitle": {
++        "message": "Course model preview",
++        "description": "Local course model visual preview"
++    },
++    "courseModelPreviewHelp": {
++        "message": "Synthetic attitude preview in Virtual Mode. These buttons change the displayed orientation only.",
++        "description": "Local course model visual preview"
++    },
++    "courseModelNeutral": {
++        "message": "Neutral",
++        "description": "Local course model visual preview"
++    },
++    "courseModelPitch": {
++        "message": "Pitch +25°",
++        "description": "Local course model visual preview"
++    },
++    "courseModelRoll": {
++        "message": "Roll +20°",
++        "description": "Local course model visual preview"
++    },
++    "courseModelYaw": {
++        "message": "Yaw +45°",
++        "description": "Local course model visual preview"
++    },
++    "courseModelPerspective": {
++        "message": "Perspective",
++        "description": "Local course model visual preview"
+     }
+ }
+diff --git a/src/components/tabs/SetupTab.vue b/src/components/tabs/SetupTab.vue
+index 8e51445..44bf878 100644
+--- a/src/components/tabs/SetupTab.vue
++++ b/src/components/tabs/SetupTab.vue
+@@ -34,6 +34,27 @@
+                 </div>
+             </div>
+ 
++            <UiBox v-if="coursePreviewAvailable" :title="$t('courseModelPreviewTitle')">
++                <p class="text-sm text-dimmed">{{ $t("courseModelPreviewHelp") }}</p>
++                <div class="flex flex-wrap gap-2">
++                    <UButton color="neutral" variant="soft" @click="setCourseAttitude(0, 0, 0)">{{
++                        $t("courseModelNeutral")
++                    }}</UButton>
++                    <UButton color="neutral" variant="soft" @click="setCourseAttitude(0, 25, 0)">{{
++                        $t("courseModelPitch")
++                    }}</UButton>
++                    <UButton color="neutral" variant="soft" @click="setCourseAttitude(20, 0, 0)">{{
++                        $t("courseModelRoll")
++                    }}</UButton>
++                    <UButton color="neutral" variant="soft" @click="setCourseAttitude(0, 0, 45)">{{
++                        $t("courseModelYaw")
++                    }}</UButton>
++                    <UButton color="neutral" variant="soft" @click="setCourseAttitude(15, 25, 35)">{{
++                        $t("courseModelPerspective")
++                    }}</UButton>
++                </div>
++            </UiBox>
++
+             <!-- Info panels in responsive multi-column grid -->
+             <div class="setup-info-grid">
+                 <UiBox
+@@ -314,6 +335,7 @@ import { isExpertModeEnabled } from "../../js/utils/isExpertModeEnabled";
+ import { EventBus } from "@/components/eventBus";
+ import { useInterval } from "../../composables/useInterval";
+ import { have_sensor } from "../../js/sensor_helpers";
++import { useCourseModelPreview } from "../../composables/setup/useCourseModelPreview";
+ import { useSetupData } from "../../composables/setup/useSetupData";
+ import Model from "../../js/model";
+ import { API_VERSION_1_45, API_VERSION_1_46, API_VERSION_1_47, API_VERSION_1_48 } from "../../js/data_storage";
+@@ -374,6 +396,7 @@ const state = reactive({
+ });
+ 
+ const fcStore = useFlightControllerStore();
++const { available: coursePreviewAvailable, setAttitude: setCourseAttitude } = useCourseModelPreview();
+ 
+ const disarmFlagElements = [
+     "NO_GYRO",
+diff --git a/src/composables/setup/useCourseModelPreview.ts b/src/composables/setup/useCourseModelPreview.ts
+new file mode 100644
+index 0000000..620e352
+--- /dev/null
++++ b/src/composables/setup/useCourseModelPreview.ts
+@@ -0,0 +1,39 @@
++/*
++ * This file is part of Betaflight.
++ *
++ * Betaflight is free software. You can redistribute this software
++ * and/or modify this software under the terms of the GNU General
++ * Public License as published by the Free Software Foundation,
++ * either version 3 of the License, or (at your option) any later
++ * version.
++ *
++ * Betaflight is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
++ *
++ * See the GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public
++ * License along with this software.
++ *
++ * If not, see <http://www.gnu.org/licenses/>.
++ */
++
++import { computed } from "vue";
++import { useConnectionStore } from "@/stores/connection";
++import { useFlightControllerStore } from "@/stores/fc";
++
++export function useCourseModelPreview() {
++    const connection = useConnectionStore();
++    const fc = useFlightControllerStore();
++    const available = computed(() => connection.virtualMode && connection.connectedTo === "virtual");
++
++    function setAttitude(roll: number, pitch: number, yaw: number): boolean {
++        if (!available.value || ![roll, pitch, yaw].every(Number.isFinite)) {
++            return false;
++        }
++        fc.sensorData.kinematics = [roll, pitch, yaw];
++        return true;
++    }
++    return { available, setAttitude };
++}
+diff --git a/src/index.html b/src/index.html
+index 776a0b5..4775548 100644
+--- a/src/index.html
++++ b/src/index.html
+@@ -6,7 +6,7 @@
+         <script type="module" src="/src/js/utils/common.js"></script>
+         <script type="module" src="/src/js/browserMain.ts"></script>
+ 
+-        <title>Betaflight</title>
++        <title>Betaflight — Ders modeli, yerel görsel sürüm</title>
+         <meta
+             name="description"
+             content="Configuration and management tool for the Betaflight flight control firmware"
+diff --git a/test/js/composables/setup/useCourseModelPreview.test.ts b/test/js/composables/setup/useCourseModelPreview.test.ts
+new file mode 100644
+index 0000000..ea66a68
+--- /dev/null
++++ b/test/js/composables/setup/useCourseModelPreview.test.ts
+@@ -0,0 +1,39 @@
++import { beforeEach, describe, expect, it } from "vitest";
++import { createPinia, setActivePinia } from "pinia";
++import { useFlightControllerStore } from "../../../../src/stores/fc";
++import { useConnectionStore } from "../../../../src/stores/connection";
++import { useCourseModelPreview } from "../../../../src/composables/setup/useCourseModelPreview";
++
++beforeEach(() => setActivePinia(createPinia()));
++
++describe("course model preview", () => {
++    it("leaves disconnected data unchanged", () => {
++        const fc = useFlightControllerStore();
++        expect(useCourseModelPreview().setAttitude(10, 20, 30)).toBe(false);
++        expect(fc.sensorData.kinematics).toEqual([0, 0, 0]);
++    });
++    it("does not affect a physical connection even if a stale virtual flag is present", () => {
++        const connection = useConnectionStore();
++        connection.connectedTo = "/dev/ttyACM0";
++        connection.virtualMode = true;
++        expect(useCourseModelPreview().setAttitude(10, 20, 30)).toBe(false);
++        expect(useFlightControllerStore().sensorData.kinematics).toEqual([0, 0, 0]);
++    });
++    it("updates and resets a virtual orientation", () => {
++        const connection = useConnectionStore();
++        connection.connectedTo = "virtual";
++        connection.virtualMode = true;
++        const preview = useCourseModelPreview();
++        expect(preview.setAttitude(10, 20, 30)).toBe(true);
++        expect(useFlightControllerStore().sensorData.kinematics).toEqual([10, 20, 30]);
++        expect(preview.setAttitude(0, 0, 0)).toBe(true);
++        expect(useFlightControllerStore().sensorData.kinematics).toEqual([0, 0, 0]);
++    });
++    it.each([NaN, Infinity, -Infinity])("rejects a nonfinite angle %s without partial updates", (invalid) => {
++        const connection = useConnectionStore();
++        connection.connectedTo = "virtual";
++        connection.virtualMode = true;
++        expect(useCourseModelPreview().setAttitude(15, invalid, 35)).toBe(false);
++        expect(useFlightControllerStore().sensorData.kinematics).toEqual([0, 0, 0]);
++    });
++});
+diff --git a/vite.config.ts b/vite.config.ts
+index 79b8f66..cd769a1 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -210,8 +210,8 @@ export default defineConfig({
+             registerType: "prompt",
+             workbox: {
+                 globPatterns: ["**/*.{js,css,html,ico,png,svg,json,mcm,gltf}"],
+-                // 5MB
+-                maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
++                // Allow the six-part course preview mesh in the offline asset cache.
++                maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,
+             },
+             includeAssets: ["favicon.ico", "apple-touch-icon.png"],
+             manifest: {
