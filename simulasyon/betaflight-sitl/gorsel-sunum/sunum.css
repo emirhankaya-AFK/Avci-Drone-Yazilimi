@@ -1,0 +1,15 @@
+
+.avci-sitl-root {position:fixed!important;left:290px;right:24px;top:120px;bottom:88px;z-index:40;background:#0f172a;color:#e2e8f0;padding:12px;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 4px 20px #0001}
+.avci-arena-grid {flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 310px!important}
+.avci-viewport {min-height:0!important;height:100%!important}
+.avci-canvas {transform:scale(1.55);transform-origin:50% 53%}
+.avci-hud {font-size:15px!important;line-height:1.5!important}
+.avci-card-title {font-size:14px!important}
+.avci-card p {font-size:12px!important}
+.avci-card:last-child p {display:none}
+.avci-badge {font-size:12px!important}
+.avci-kbd-hint {font-size:12px!important}
+#record-header {position:fixed;left:290px;right:24px;top:16px;z-index:41;background:#0b1320;color:#fff;border-radius:12px;padding:12px 20px;font-family:Arial,sans-serif}
+#record-header strong {font-size:26px;display:block;letter-spacing:1px}
+#record-header small {font-size:14px;color:#bacbdb;display:block;margin-top:5px}
+#record-phase {position:fixed;left:290px;right:24px;bottom:41px;height:39px;z-index:41;background:#0b1320;color:#fbbf24;border-radius:8px;padding:8px 18px;font:600 17px Arial,sans-serif}

@@ -51,7 +51,7 @@ index b8bac98..b32193b 100644
      setup(props, { emit }) {
 diff --git a/src/components/tabs/AvciSitlFlightSim.vue b/src/components/tabs/AvciSitlFlightSim.vue
 new file mode 100644
-index 0000000..6a385fb
+index 0000000..00ab982
 --- /dev/null
 +++ b/src/components/tabs/AvciSitlFlightSim.vue
 @@ -0,0 +1,1047 @@
@@ -483,7 +483,7 @@ index 0000000..6a385fb
 +
 +    // Zemin ve 160m ızgara
 +    const ground = new THREE.Mesh(
-+        new THREE.PlaneGeometry(240, 240),
++        new THREE.PlaneGeometry(2000, 2000),
 +        new THREE.MeshStandardMaterial({
 +            color: new THREE.Color(
 +                getComputedStyle(document.documentElement).getPropertyValue("--color-avci-flight-ground").trim(),
@@ -494,7 +494,7 @@ index 0000000..6a385fb
 +    ground.rotation.x = -Math.PI / 2;
 +    scene.add(ground);
 +
-+    const grid = new THREE.GridHelper(160, 80, 0x38bdf8, 0x1e293b);
++    const grid = new THREE.GridHelper(1600, 160, 0x38bdf8, 0x1e293b);
 +    (grid.material as THREE.Material).transparent = true;
 +    (grid.material as THREE.Material).opacity = 0.55;
 +    grid.position.y = 0.01;
