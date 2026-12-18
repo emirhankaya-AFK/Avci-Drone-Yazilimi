@@ -40,6 +40,8 @@ def main() -> None:
     with sync_playwright() as p:
         browser = p.chromium.connect_over_cdp("http://127.0.0.1:9336")
         page = next(pg for ctx in browser.contexts for pg in ctx.pages if pg.url.startswith("http://127.0.0.1:8090"))
+        page.evaluate("localStorage.setItem('darkTheme', JSON.stringify({darkTheme: 0}))")
+        page.reload(wait_until="domcontentloaded")
         page.wait_for_timeout(2000)
         ok_btn = page.get_by_role("button", name="OK", exact=True)
         if ok_btn.count() > 0 and ok_btn.first.is_visible():
@@ -68,8 +70,7 @@ def main() -> None:
             page.locator(".avci-sitl-root").wait_for(timeout=20000)
             page.wait_for_timeout(1200)
 
-        page.get_by_role("button", name="ARM & Kalkış (2.5m Hover)").click(force=True)
-        print("Masaüstünde Betaflight SITL canlı uçuş penceresi açıldı ve Hover başlatıldı!", flush=True)
+        print("Betaflight SITL koyu temada açıldı. Uçuş komutu gönderilmedi.", flush=True)
 
 
 if __name__ == "__main__":

@@ -51,10 +51,10 @@ index b8bac98..b32193b 100644
      setup(props, { emit }) {
 diff --git a/src/components/tabs/AvciSitlFlightSim.vue b/src/components/tabs/AvciSitlFlightSim.vue
 new file mode 100644
-index 0000000..c6c6619
+index 0000000..f2ee78a
 --- /dev/null
 +++ b/src/components/tabs/AvciSitlFlightSim.vue
-@@ -0,0 +1,1061 @@
+@@ -0,0 +1,1066 @@
 +<template>
 +    <UiBox title="Avcı Drone — Betaflight SITL Canlı 3D Uçuş Simülasyonu (6-DOF Fizik & Kumanda)" type="neutral">
 +        <div class="avci-sitl-root" tabindex="0" ref="rootEl" @keydown="onKeyDown" @keyup="onKeyUp">
@@ -484,7 +484,12 @@ index 0000000..c6c6619
 +    // Zemin ve 160m ızgara
 +    const ground = new THREE.Mesh(
 +        new THREE.PlaneGeometry(240, 240),
-+        new THREE.MeshStandardMaterial({ color: 0x111a27, roughness: 0.92 }),
++        new THREE.MeshStandardMaterial({
++            color: new THREE.Color(
++                getComputedStyle(document.documentElement).getPropertyValue("--color-avci-flight-ground").trim(),
++            ),
++            roughness: 0.92,
++        }),
 +    );
 +    ground.rotation.x = -Math.PI / 2;
 +    scene.add(ground);
@@ -1212,6 +1217,18 @@ index 0000000..620e352
 +    }
 +    return { available, setAttitude };
 +}
+diff --git a/src/css/theme.css b/src/css/theme.css
+index 97aea10..67f8ffd 100644
+--- a/src/css/theme.css
++++ b/src/css/theme.css
+@@ -11,6 +11,7 @@
+ @custom-variant toolbar-disabled (&:where(.content_toolbar *):is(:disabled, [aria-disabled="true"]));
+ 
+ @theme static {
++    --color-avci-flight-ground: rgb(37, 94, 49);
+     /* Extending Tailwind colors with Betaflight primary colors */
+     /* Used for Nuxt UI and referenced further in theme.css */
+     --color-primary-50: #fffeea;
 diff --git a/src/index.html b/src/index.html
 index 776a0b5..4775548 100644
 --- a/src/index.html
