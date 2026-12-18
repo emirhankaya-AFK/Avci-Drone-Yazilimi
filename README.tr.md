@@ -1,5 +1,11 @@
 # Betaflight arayüz kaydı ve akademik çalışmalar
 
+## Modelimizle Betaflight SITL Canlı 3D Uçuş Simülasyonu (6-DOF Fizik & Kumanda)
+
+- [Betaflight SITL 6-DOF uçuş simülasyonu ve kumanda rehberi](simulasyon/betaflight-sitl/README.md)
+- [Word uçuş raporu](belgeler/betaflight-sitl/Avci_Drone_Betaflight_SITL_Ucus_Raporu.docx)
+- Altı parçalı Avcı Drone STL modeli, derlenmiş resmî `betaflight_SITL.elf` uçuş kontrolcüsü, 500 Hz 6-DOF fizik motoru (`AxisFlying AE2306.5 V2 6S` + `HQProp 5×5V1S` itki verileri) ve `ws://127.0.0.1:6761` MSP köprüsü ile doğrudan Betaflight App içinde uçurulmaktadır.
+
 ## Modelimizle Betaflight denemesi
 
 [Ders modeli, sanal bağlantı ve ayar adımları](belgeler/betaflight-model/README.md).
