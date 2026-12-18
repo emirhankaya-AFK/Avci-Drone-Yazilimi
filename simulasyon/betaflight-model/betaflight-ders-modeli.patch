@@ -51,10 +51,10 @@ index b8bac98..b32193b 100644
      setup(props, { emit }) {
 diff --git a/src/components/tabs/AvciSitlFlightSim.vue b/src/components/tabs/AvciSitlFlightSim.vue
 new file mode 100644
-index 0000000..2bcd352
+index 0000000..6a385fb
 --- /dev/null
 +++ b/src/components/tabs/AvciSitlFlightSim.vue
-@@ -0,0 +1,1044 @@
+@@ -0,0 +1,1047 @@
 +<template>
 +    <UiBox title="Avcı Drone — Betaflight SITL Canlı 3D Uçuş Simülasyonu (6-DOF Fizik & Kumanda)" type="neutral">
 +        <div class="avci-sitl-root" tabindex="0" ref="rootEl" @keydown="onKeyDown" @keyup="onKeyUp">
@@ -732,7 +732,10 @@ index 0000000..2bcd352
 +
 +    // Kamera modları
 +    if (cameraMode.value === "chase") {
-+        const backOffset = new THREE.Vector3(0, 1.35, 3.2).applyAxisAngle(new THREE.Vector3(0, 1, 0), yawRad);
++        const backOffset = new THREE.Vector3(0, 0.15 + 3.2 * Math.tan(Math.PI / 6), 3.2).applyAxisAngle(
++            new THREE.Vector3(0, 1, 0),
++            yawRad,
++        );
 +        const desiredCam = droneRoot.position.clone().add(backOffset);
 +        desiredCam.y = Math.max(0.45, desiredCam.y);
 +        camera.position.lerp(desiredCam, 0.14);
@@ -1220,6 +1223,20 @@ index 776a0b5..4775548 100644
          <meta
              name="description"
              content="Configuration and management tool for the Betaflight flight control firmware"
+diff --git a/src/js/browserMain.ts b/src/js/browserMain.ts
+index f224ea6..47ea532 100644
+--- a/src/js/browserMain.ts
++++ b/src/js/browserMain.ts
+@@ -59,6 +59,9 @@ if (isPwaContext()) {
+         },
+         onOfflineReady() {
+             console.log("Detected onOfflineReady");
++            if (new URLSearchParams(globalThis.location.search).get("sunum") === "dikey") {
++                return;
++            }
+             dialogStore.open(
+                 "InformationDialog",
+                 {
 diff --git a/test/js/composables/setup/useCourseModelPreview.test.ts b/test/js/composables/setup/useCourseModelPreview.test.ts
 new file mode 100644
 index 0000000..ea66a68
