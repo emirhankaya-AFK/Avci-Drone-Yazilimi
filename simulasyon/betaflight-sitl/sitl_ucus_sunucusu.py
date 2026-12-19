@@ -165,9 +165,12 @@ class AvciDronePhysicsEngine:
         self.motors_actual = [0.0, 0.0, 0.0, 0.0]
         # RC AETR1234: [Roll, Pitch, Throttle, Yaw, AUX1(ARM), AUX2(MODE), AUX3, AUX4...]
         self.rc_channels = [1500, 1500, 1000, 1500, 1000, 1000, 1500, 1500] + [1500] * 8
-        self.autopilot_mode: str = "manual"  # manual | hover | patrol | land
+        self.autopilot_mode: str = "manual"  # manual | hover | patrol | land | mission1 | mission2
+        self.mission_phase: str = "idle"
+        self.mission_timer: float = 0.0
+        self.horiz_distance_m: float = 0.0
         self.arm_zero_throttle_until = 0.0
-        self.target_alt = 2.5
+        self.target_alt = 5.0
         self.patrol_phase = 0.0
         self.battery_mah_used = 0.0
         self.origin_lat = 40.7420  # Sakarya / SUBÜ kampüs referans koordinatı
@@ -250,6 +253,9 @@ class AvciDronePhysicsEngine:
             self.motors_cmd = [0.0, 0.0, 0.0, 0.0]
             self.motors_actual = [0.0, 0.0, 0.0, 0.0]
             self.autopilot_mode = "manual"
+            self.mission_phase = "idle"
+            self.mission_timer = 0.0
+            self.horiz_distance_m = 0.0
             self.rc_channels[0] = 1500
             self.rc_channels[1] = 1500
             self.rc_channels[2] = 1000
@@ -275,9 +281,13 @@ class AvciDronePhysicsEngine:
     def set_autopilot(self, mode: str, target_alt: float | None = None) -> None:
         with self.lock:
             self.autopilot_mode = mode
+            self.mission_phase = "climb" if mode in ("mission1", "mission2") else "active"
+            self.mission_timer = 0.0
+            if mode in ("mission1", "mission2"):
+                self.battery_mah_used = 0.0
             if target_alt is not None:
-                self.target_alt = max(0.5, min(30.0, float(target_alt)))
-            if mode in ("hover", "patrol"):
+                self.target_alt = max(0.5, min(60.0, float(target_alt)))
+            if mode in ("hover", "patrol", "mission1", "mission2"):
                 self.rc_channels[5] = 1000  # ANGLE mode
 
     def update_parameters(self, motor_variant: str | None = None, airframe_mass_g: float | None = None) -> None:
@@ -344,7 +354,85 @@ class AvciDronePhysicsEngine:
             self.rc_channels[3] = 1500
             return
 
-        # İrtifa PD kontrolcüsü (hover & patrol)
+        # İrtifa PD kontrolcüsü (hover, patrol, mission1, mission2)
+        if self.autopilot_mode == "mission1":
+            # Görev 1: Olduğu yerde 10m'ye gerçekçi hızda (~1.3 m/s) yüksel -> 2.0s hover -> yumuşak iniş (~0.8 m/s)
+            if self.mission_phase == "climb":
+                self.rc_channels[5] = 1000
+                self.rc_channels[0] = 1500
+                self.rc_channels[1] = 1500
+                self.rc_channels[3] = 1500
+                desired_vz = min(1.35, max(0.25, (10.0 - z) * 0.65))
+                self.rc_channels[2] = int(max(1080, min(1680, hover_pwm + (desired_vz - vz) * 120.0)))
+                if z >= 9.85 and abs(vz) < 0.35:
+                    self.mission_phase = "hold"
+                    self.mission_timer = 0.0
+            elif self.mission_phase == "hold":
+                self.mission_timer += dt
+                alt_err = 10.0 - z
+                self.rc_channels[2] = int(max(1080, min(1680, hover_pwm + alt_err * 85.0 - vz * 115.0)))
+                if self.mission_timer >= 2.0:
+                    self.autopilot_mode = "land"
+                    self.mission_phase = "land"
+            return
+
+        if self.autopilot_mode == "mission2":
+            # Görev 2: 10m yüksel -> 70° aşağı dalış + sola yatış (3.5m'ye kadar) -> düzle & TAM ~500m ileri -> dur & in
+            rot = quat_to_rotmat(self.quat)
+            v_fwd = rot[0][0] * self.vel[0] + rot[1][0] * self.vel[1]
+            v_left = rot[0][1] * self.vel[0] + rot[1][1] * self.vel[1]
+            speed_h = math.hypot(self.vel[0], self.vel[1])
+            if self.mission_phase == "climb":
+                self.rc_channels[5] = 1000  # ANGLE
+                alt_err = 10.0 - z
+                self.rc_channels[0] = int(max(1420, min(1580, 1500.0 + v_left * 35.0)))
+                self.rc_channels[1] = int(max(1420, min(1580, 1500.0 - v_fwd * 35.0)))
+                self.rc_channels[3] = 1500
+                self.rc_channels[2] = int(max(1120, min(1900, hover_pwm + alt_err * 105.0 - vz * 105.0)))
+                if z >= 9.6:
+                    self.mission_phase = "dive70"
+                    self.mission_timer = 0.0
+            elif self.mission_phase == "dive70":
+                # ACRO moduna geçip ~70° burun aşağı dalış + sola yatış (Roll < 0)
+                self.mission_timer += dt
+                self.rc_channels[5] = 1900  # ACRO
+                rpy = quat_flu_enu_to_bf_rpy_deg(self.quat)
+                pitch_deg, roll_deg = rpy[1], rpy[0]
+                self.rc_channels[1] = int(max(1500, min(1860, 1500 + (70.0 - pitch_deg) * 6.0)))
+                self.rc_channels[0] = int(max(1220, min(1500, 1500 + (-22.0 - roll_deg) * 5.0)))
+                self.rc_channels[3] = 1500
+                self.rc_channels[2] = 1540
+                if z <= 4.2 or self.mission_timer >= 1.1:
+                    self.mission_phase = "cruise500"
+                    self.mission_timer = 0.0
+            elif self.mission_phase == "cruise500":
+                # Kendini düzle (ANGLE) ve 500m hedefe doğru hızlan (~22-30 m/s)
+                self.rc_channels[5] = 1000
+                alt_err = 4.2 - z
+                rem = 500.0 - self.horiz_distance_m
+                # Mesafeye göre hız profili: kalan mesafe azaldıkça yumuşak frenleme -> tam 500m'de durur
+                target_spd = min(30.0, max(2.0, math.sqrt(max(0.0, rem) * 3.8)))
+                spd_err = target_spd - v_fwd
+                self.rc_channels[0] = int(max(1400, min(1600, 1500.0 + v_left * 35.0)))
+                self.rc_channels[1] = int(max(1150, min(1880, 1500.0 + spd_err * 24.0)))
+                self.rc_channels[3] = 1500
+                self.rc_channels[2] = int(max(1180, min(1850, hover_pwm + 60.0 + alt_err * 95.0 - vz * 115.0)))
+                if self.horiz_distance_m >= 485.0 or (rem < 25.0 and speed_h < 3.0):
+                    self.mission_phase = "brake"
+                    self.mission_timer = 0.0
+            elif self.mission_phase == "brake":
+                self.mission_timer += dt
+                self.rc_channels[5] = 1000
+                alt_err = 3.5 - z
+                self.rc_channels[0] = int(max(1300, min(1700, 1500.0 + v_left * 55.0)))
+                self.rc_channels[1] = int(max(1100, min(1700, 1500.0 - v_fwd * 65.0)))
+                self.rc_channels[3] = 1500
+                self.rc_channels[2] = int(max(1100, min(1850, hover_pwm + alt_err * 95.0 - vz * 115.0)))
+                if speed_h < 1.2 or self.mission_timer >= 3.0:
+                    self.autopilot_mode = "land"
+                    self.mission_phase = "land"
+            return
+
         alt_err = self.target_alt - z
         thr = hover_pwm + alt_err * 95.0 - vz * 115.0
         self.rc_channels[2] = int(max(1080, min(1780, thr)))
@@ -452,9 +540,9 @@ class AvciDronePhysicsEngine:
                 rot = quat_to_rotmat(self.quat)
                 mass = self.mass_kg
                 # Gövde +Z yönündeki toplam itkinin ENU dünyasındaki bileşenleri
-                fx_enu = rot[0][2] * total_thrust - self.linear_drag * self.vel[0]
-                fy_enu = rot[1][2] * total_thrust - self.linear_drag * self.vel[1]
-                fz_enu = rot[2][2] * total_thrust - mass * G - self.linear_drag * self.vel[2]
+                fx_enu = rot[0][2] * total_thrust - 0.08 * self.vel[0]
+                fy_enu = rot[1][2] * total_thrust - 0.08 * self.vel[1]
+                fz_enu = rot[2][2] * total_thrust - mass * G - 0.14 * self.vel[2]
 
                 ax_enu = fx_enu / mass
                 ay_enu = fy_enu / mass
@@ -477,9 +565,12 @@ class AvciDronePhysicsEngine:
                     self.vel[0] += ax_enu * dt
                     self.vel[1] += ay_enu * dt
                     self.vel[2] += az_enu * dt
-                    self.pos[0] += self.vel[0] * dt
-                    self.pos[1] += self.vel[1] * dt
+                    dx = self.vel[0] * dt
+                    dy = self.vel[1] * dt
+                    self.pos[0] += dx
+                    self.pos[1] += dy
                     self.pos[2] += self.vel[2] * dt
+                    self.horiz_distance_m += math.hypot(dx, dy)
                     if self.pos[2] < 0.0:
                         self.pos[2] = 0.0
                         if self.vel[2] < 0.0:
@@ -551,6 +642,8 @@ class AvciDronePhysicsEngine:
                 "quat_flu_enu": [round(c, 5) for c in self.quat],
                 "rpy_deg": [round(rpy[0], 2), round(rpy[1], 2), round(rpy[2], 2)],
                 "altitude_m": round(self.pos[2], 2),
+                "distance_m": round(self.horiz_distance_m, 1),
+                "mission_phase": self.mission_phase,
                 "speed_ms": round(speed_h, 2),
                 "horizontal_speed_ms": round(speed_h, 2),
                 "speed_3d_ms": round(speed_3d, 2),
